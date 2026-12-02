@@ -1,0 +1,24 @@
+# Epilog: static single-page app served by Caddy. Appended to /etc/caddy/Caddyfile.
+# Caddy issues and renews the HTTPS certificate automatically once DNS points here.
+epilog.flyziyara.com {
+    root * /var/www/epilog
+    encode gzip
+
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        -Server
+    }
+
+    # Hashed build assets never change: cache for a year.
+    @assets path /assets/*
+    header @assets Cache-Control "public, max-age=31536000, immutable"
+
+    # The app shell must always revalidate so new deploys show up straight away.
+    @shell path / /index.html
+    header @shell Cache-Control "no-cache"
+
+    # Single-page app: unknown paths fall back to index.html.
+    try_files {path} /index.html
+    file_server
+}
