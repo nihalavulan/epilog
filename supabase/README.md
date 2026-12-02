@@ -33,4 +33,4 @@ Exposed schemas**.
 
 | Change | dev | prod |
 |---|---|---|
-| `001_init` | 2026-12-02, 16 checks passed | not yet (first release) |
+| `001_init` | 2026-12-02, 16 checks passed | 2026-12-02 (v0.1.0), 16 checks passed |

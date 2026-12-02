@@ -21,10 +21,18 @@ badge and asks search engines not to index it. `npm run dev` on a Mac shows **Lo
    ```bash
    bash deploy/deploy.sh dev
    ```
-3. When it's ready for prod, merge `dev` into `main`, then deploy prod:
-   ```bash
-   git switch main && git merge --ff-only dev && bash deploy/deploy.sh prod
-   ```
+3. When it's ready for prod, release it:
+   1. Apply any new database changes to prod and run their checks
+      (see `supabase/README.md`). Always before deploying the app.
+   2. Add the release to `CHANGELOG.md` on `dev` and commit.
+   3. Merge into `main`, deploy, and tag the release:
+      ```bash
+      git switch main && git merge --ff-only dev && bash deploy/deploy.sh prod
+      git tag -a vX.Y.Z -m "Epilog vX.Y.Z" && git switch dev
+      ```
+   To roll back, deploy an earlier tag: `git switch --detach vX.Y.Z`, then
+   `ALLOW_ANY_BRANCH=1 bash deploy/deploy.sh prod`, then `git switch dev`.
+   (Database changes are not rolled back by this.)
 
 `deploy.sh` refuses to deploy from the wrong branch or with uncommitted
 changes, runs the tests and lint, builds, and rsyncs `dist/` to the server.
