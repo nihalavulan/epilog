@@ -1,0 +1,21 @@
+# Epilog MCP: the server AI apps connect to (prod, public schema).
+# A Node process under pm2 (deploy/deploy-mcp.sh) on 127.0.0.1:4100. Appended to /etc/caddy/Caddyfile.
+epilog-mcp.flyziyara.com {
+    encode gzip
+
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        X-Robots-Tag "noindex, nofollow"
+        -Server
+    }
+
+    # Only the MCP endpoint, its sign-in metadata and the health check exist.
+    @app path /mcp /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/* /healthz
+    handle @app {
+        reverse_proxy 127.0.0.1:4100
+    }
+    handle {
+        respond "Epilog MCP server. Add https://epilog-mcp.flyziyara.com/mcp to your AI app as a custom connector." 404
+    }
+}

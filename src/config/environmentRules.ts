@@ -13,3 +13,8 @@ export function parseAppEnv(value: string | undefined, isDevServer: boolean): Ap
 export function dbSchemaFor(env: AppEnv): DbSchema {
   return env === 'prod' ? 'public' : 'dev'
 }
+
+/** The MCP address people paste into their AI app. Local builds use dev, like their data. */
+export function mcpUrlFor(env: AppEnv): string {
+  return env === 'prod' ? 'https://epilog-mcp.flyziyara.com/mcp' : 'https://dev-epilog-mcp.flyziyara.com/mcp'
+}

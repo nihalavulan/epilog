@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { dbSchemaFor, parseAppEnv } from '../src/config/environmentRules.ts'
+import { dbSchemaFor, mcpUrlFor, parseAppEnv } from '../src/config/environmentRules.ts'
 
 describe('dbSchemaFor', () => {
   it('keeps prod data in public and everything else in dev', () => {
@@ -24,5 +24,13 @@ describe('parseAppEnv', () => {
   it('treats an unknown value like no value', () => {
     assert.equal(parseAppEnv('staging', false), 'prod')
     assert.equal(parseAppEnv('', true), 'local')
+  })
+})
+
+describe('mcpUrlFor', () => {
+  it('gives prod its own MCP address and points dev and local at dev', () => {
+    assert.equal(mcpUrlFor('prod'), 'https://epilog-mcp.flyziyara.com/mcp')
+    assert.equal(mcpUrlFor('dev'), 'https://dev-epilog-mcp.flyziyara.com/mcp')
+    assert.equal(mcpUrlFor('local'), 'https://dev-epilog-mcp.flyziyara.com/mcp')
   })
 })

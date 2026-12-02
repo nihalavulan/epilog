@@ -22,7 +22,7 @@ export const authText = {
   googleUnavailable: "Google sign-in couldn't load. Check your connection or any blockers, then refresh.",
   testingNote: 'Epilog is in early testing. Only approved accounts can sign in for now.',
   signedInAs: 'Signed in as',
-  signedInBody: 'Your account is ready. Connecting your AI comes next.',
+  signedInBody: 'Your account is ready. Connect your AI once, then say “log my day” in any chat.',
   timeZone: 'Time zone',
   profileLoading: 'Setting up your account…',
   profileFailed: "Couldn't load your account details. Refresh to try again.",
@@ -32,4 +32,37 @@ export const authText = {
   googleFailed: "Couldn't sign in with Google. Please try again.",
   offline: "Couldn't reach Epilog. Check your connection and try again.",
   configMissing: 'Epilog isn’t set up on this computer yet: the Supabase settings are missing.',
+} as const
+
+/** The "Allow access" page an AI app opens when it connects to Epilog, and the connect steps. */
+export const connectText = {
+  signInTitle: 'Sign in to connect your AI',
+  signInBody: 'Your AI app wants to use your Epilog. Sign in first, then choose whether to allow it.',
+  loading: 'Reading the request…',
+  returning: 'Going back to your AI app…',
+  title: (app: string) => `Allow ${app} to use your Epilog?`,
+  from: (host: string) => `Returns to ${host}`,
+  unnamedApp: 'this AI app',
+  canDo: 'It will be able to:',
+  abilities: [
+    'Read your log: Entries, Chapters and Impact',
+    'Save new Entries, corrections and check-in answers',
+  ],
+  cannotDo:
+    'It can’t edit your original words or reach anyone else’s data. You can disconnect it any time in your AI app.',
+  account: 'Your Epilog account',
+  allow: 'Allow',
+  deny: 'Deny',
+  notYou: 'Not you? Sign out',
+  missingRequest: 'This page opens from your AI app when you connect Epilog. Start again from your AI app.',
+  requestFailed: 'This request has expired or was already used. Start connecting again from your AI app.',
+  decisionFailed: 'Couldn’t save your choice. Start connecting again from your AI app.',
+  badReturn: 'Your AI app gave an address Epilog won’t open. Start connecting again from your AI app.',
+  connectTitle: 'Connect your AI',
+  connectSteps: [
+    'In Claude, open Settings → Connectors → Add custom connector.',
+    'Name it Epilog and paste this address:',
+    'Sign in and choose Allow when Epilog asks.',
+  ],
+  connectAfter: 'Then say “log my day” in any new chat, on your Mac, the web or your phone.',
 } as const
