@@ -6,6 +6,7 @@
 # Same rules as deploy.sh: each environment deploys only from its own branch,
 # with no uncommitted changes. ALLOW_ANY_BRANCH=1 skips the branch check.
 # The server holds no secret: only the Supabase address and publishable key.
+# It runs on Epilog's own Node 22 in /opt/epilog-node (see DEPLOY.md), not the host's Node 20.
 set -euo pipefail
 
 TARGET="${1:-}"
@@ -44,7 +45,7 @@ echo "==> Checking ($TARGET from $current @ $COMMIT)"
 (cd mcp-server && npm ci --silent && npm test && npm run build)
 
 echo "==> Uploading to $HOST:$REMOTE_DIR"
-ssh -i "$KEY" "$HOST" "sudo mkdir -p $REMOTE_DIR && sudo chown \$(id -un): $REMOTE_DIR"
+ssh -i "$KEY" "$HOST" "test -x /opt/epilog-node/bin/node || { echo Missing /opt/epilog-node, see DEPLOY.md >&2; exit 1; }; sudo mkdir -p $REMOTE_DIR && sudo chown \$(id -un): $REMOTE_DIR"
 rsync -az -e "ssh -i $KEY" mcp-server/dist/server.mjs mcp-server/dist/server.mjs.map "$HOST:$REMOTE_DIR/"
 
 # pm2 settings, rewritten on every deploy so they always match this script.
@@ -54,6 +55,8 @@ module.exports = {
     name: '$NAME',
     script: '$REMOTE_DIR/server.mjs',
     cwd: '$REMOTE_DIR',
+    // Epilog's own Node 22 (/opt/epilog-node), so the shared Node 20 used by other apps stays as it is.
+    interpreter: '/opt/epilog-node/bin/node',
     node_args: '--enable-source-maps',
     max_memory_restart: '200M',
     env: {

@@ -1,4 +1,4 @@
-// Bundles the server into one file for Node 20 on the shared host,
+// Bundles the server into one file for Epilog's Node 22 on the shared host,
 // so the server needs no node_modules and no TypeScript support.
 import { build } from 'esbuild'
 
@@ -7,7 +7,7 @@ await build({
   outfile: 'dist/server.mjs',
   bundle: true,
   platform: 'node',
-  target: 'node20',
+  target: 'node22',
   format: 'esm',
   sourcemap: true,
   legalComments: 'none',
