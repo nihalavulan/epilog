@@ -10,6 +10,12 @@ export const labels = {
   epilog: { singular: 'Epilog', plural: 'Epilogs' },
 } as const
 
+/** Labels for the badge shown on non-production copies of the app. */
+export const envText = {
+  dev: 'Dev',
+  local: 'Local',
+} as const
+
 export const authText = {
   intro: 'Turn a minute a day with your own AI into a clear story of your impact at work.',
   googleLoading: 'Loading Google sign-in…',

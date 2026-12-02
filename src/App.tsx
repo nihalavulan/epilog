@@ -1,3 +1,4 @@
+import { EnvironmentBadge } from './components/EnvironmentBadge.tsx'
 import { authText } from './config/labels.ts'
 import { AuthProvider } from './features/auth/AuthProvider.tsx'
 import { SignedInScreen } from './features/auth/SignedInScreen.tsx'
@@ -15,6 +16,7 @@ function Screens() {
 export default function App() {
   return (
     <AuthProvider>
+      <EnvironmentBadge />
       <Screens />
     </AuthProvider>
   )

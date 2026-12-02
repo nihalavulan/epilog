@@ -4,6 +4,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL: string
   readonly VITE_SUPABASE_PUBLISHABLE_KEY: string
   readonly VITE_GOOGLE_CLIENT_ID: string
+  /** 'prod' or 'dev', set by deploy/deploy.sh. Unset when running locally. */
+  readonly VITE_APP_ENV?: string
 }
 
 interface ImportMeta {
