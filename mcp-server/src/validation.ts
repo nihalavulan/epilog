@@ -118,6 +118,29 @@ export const saveCorrectionShape = {
 }
 export const saveCorrectionSchema = z.object(saveCorrectionShape).strict()
 
+export const saveChapterShape = {
+  item_ids: z
+    .array(uuid)
+    .min(1)
+    .max(50)
+    .describe('Already-saved items with no Chapter (from recent_items_without_chapter, entries_today or save_entry) to put in the Chapter.'),
+  chapter_id: uuid.optional().describe('An existing Chapter from read_my_day. Leave out when creating a new one.'),
+  name: chapterName.optional().describe('Name of a new Chapter the user agreed to. Leave out when using chapter_id.'),
+  purpose: optionalText(500).describe("For a new Chapter: what it is for, in the user's words."),
+}
+
+export const saveChapterSchema = z
+  .object(saveChapterShape)
+  .strict()
+  .refine((input) => Boolean(input.chapter_id) !== Boolean(input.name), {
+    message: 'give exactly one of chapter_id or name',
+    path: ['chapter_id'],
+  })
+  .refine((input) => !(input.chapter_id && input.purpose), {
+    message: 'purpose only belongs to a new Chapter',
+    path: ['purpose'],
+  })
+
 export const saveCheckInShape = {
   chapter_id: uuid.describe('The shipped Chapter from check_in_due (or one the user named).'),
   answer: z

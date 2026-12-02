@@ -7,7 +7,7 @@ do $check$
 declare
   a uuid := gen_random_uuid();  -- made-up user A
   b uuid := gen_random_uuid();  -- made-up user B
-  today date; r jsonb; ch uuid; ch2 uuid; item uuid; n int; s text; passed int := 0;
+  today date; r jsonb; ch uuid; ch2 uuid; item uuid; items uuid[]; n int; s text; passed int := 0;
 begin
   insert into auth.users (id, aud, role, email) values
     (a, 'authenticated', 'authenticated', 'epilog-check-a@example.invalid'),
@@ -135,6 +135,27 @@ begin
   exception when invalid_parameter_value then passed := passed + 1;
   end;
 
+  -- Group already-saved items into a new Chapter, without a new Entry.
+  r := __SCHEMA__.save_entry('Momentum sign-in, home page and PWA.',
+    '[{"what": "Built sign-in"}, {"what": "Designed the home page"}, {"what": "Finished the PWA"}]');
+  items := array(select (x->>'item_id')::uuid from jsonb_array_elements(r->'saved'->'items') x);
+  r := __SCHEMA__.save_chapter(items, p_name => 'Momentum app', p_purpose => 'The Momentum app');
+  if (r->>'created')::boolean is not true or (r->>'items_moved')::int <> 3 then
+    raise exception 'FAILED save_chapter: %', r;
+  end if;
+  passed := passed + 1;
+
+  begin
+    perform __SCHEMA__.save_chapter(items[1:1], p_name => 'Ghost');
+    raise exception 'FAILED save_chapter: an item already in a Chapter was moved';
+  exception when invalid_parameter_value then
+    if exists (select 1 from __SCHEMA__.chapters where name = 'Ghost') then
+      raise exception 'FAILED save_chapter: a new Chapter was left behind';
+    end if;
+    passed := passed + 1;
+  end;
+  select id into item from __SCHEMA__.entry_items where what = 'Fixed the login bug' and chapter_id is null;
+
   -- ------------------------------------------------ User B can't see or use A's data
   perform set_config('request.jwt.claims',
     json_build_object('sub', b, 'role', 'authenticated', 'client_id', 'check-client')::text, true);
@@ -148,6 +169,12 @@ begin
   begin
     perform __SCHEMA__.save_entry('Sneaky', jsonb_build_array(jsonb_build_object('what', 'x', 'chapter_id', ch)));
     raise exception 'FAILED privacy: user B used A''s Chapter';
+  exception when invalid_parameter_value then passed := passed + 1;
+  end;
+
+  begin
+    perform __SCHEMA__.save_chapter(array[item], p_name => 'Stolen');
+    raise exception 'FAILED privacy: user B moved A''s item';
   exception when invalid_parameter_value then passed := passed + 1;
   end;
 

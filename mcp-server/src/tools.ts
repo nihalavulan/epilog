@@ -15,6 +15,8 @@ import {
   readDaySchema,
   readRecapSchema,
   readRecapShape,
+  saveChapterSchema,
+  saveChapterShape,
   saveCheckInSchema,
   saveCheckInShape,
   saveCorrectionSchema,
@@ -128,6 +130,26 @@ export function createEpilogServer(config: McpConfig, db: SupabaseClient<any, an
           p_work_date: input.work_date ?? null,
           p_new_chapters: input.new_chapters ?? [],
           p_shipped: input.shipped ?? [],
+        }),
+      ),
+  )
+
+  server.registerTool(
+    'save_chapter',
+    {
+      title: 'Group items into a Chapter',
+      description:
+        'Puts already-saved items that have no Chapter into a Chapter, without saving a new Entry: an existing one (chapter_id) or a new one the user agreed to (name). All or nothing. Use it when the user agrees to a Chapter after their day was saved.',
+      inputSchema: saveChapterShape,
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    },
+    (args) =>
+      run('save_chapter', saveChapterSchema, args, (input) =>
+        db.rpc('save_chapter', {
+          p_item_ids: input.item_ids,
+          p_chapter_id: input.chapter_id ?? null,
+          p_name: input.name ?? null,
+          p_purpose: input.purpose ?? null,
         }),
       ),
   )

@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { readConfig } from '../src/config.ts'
 import { serverInstructions } from '../src/instructions.ts'
 import { explainDbError } from '../src/tools.ts'
-import { readRecapSchema, saveCheckInSchema, saveCorrectionSchema, saveEntrySchema } from '../src/validation.ts'
+import { readRecapSchema, saveChapterSchema, saveCheckInSchema, saveCorrectionSchema, saveEntrySchema } from '../src/validation.ts'
 
 const id = '7f1c2a9e-4b3d-4c5e-9f6a-1b2c3d4e5f60'
 
@@ -69,6 +69,15 @@ test('later needs a date; skipped takes nothing else', () => {
   assert.equal(saveCheckInSchema.safeParse({ chapter_id: id, answer: 'later', next_check_in_on: '2026-12-20' }).success, true)
   assert.equal(saveCheckInSchema.safeParse({ chapter_id: id, answer: 'skipped' }).success, true)
   assert.equal(saveCheckInSchema.safeParse({ chapter_id: id, answer: 'skipped', summary: 'Great' }).success, false)
+})
+
+test('grouping items names exactly one Chapter', () => {
+  assert.equal(saveChapterSchema.safeParse({ item_ids: [id], name: 'Momentum' }).success, true)
+  assert.equal(saveChapterSchema.safeParse({ item_ids: [id], chapter_id: id }).success, true)
+  assert.equal(saveChapterSchema.safeParse({ item_ids: [id] }).success, false)
+  assert.equal(saveChapterSchema.safeParse({ item_ids: [id], chapter_id: id, name: 'Momentum' }).success, false)
+  assert.equal(saveChapterSchema.safeParse({ item_ids: [], name: 'Momentum' }).success, false)
+  assert.equal(saveChapterSchema.safeParse({ item_ids: [id], chapter_id: id, purpose: 'x' }).success, false)
 })
 
 test('corrections and recaps are checked', () => {

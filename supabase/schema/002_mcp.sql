@@ -313,14 +313,76 @@ end;
 $$;
 
 
+-- ------------------------------------------------------------ Group items into a Chapter
+
+-- Puts already-saved items that have no Chapter into one Chapter, without a
+-- new Entry: an existing Chapter (p_chapter_id) or a new one the user agreed
+-- to (p_name). All or nothing: if any item is missing or already has a
+-- Chapter, nothing changes (and no new Chapter is left behind).
+create function __SCHEMA__.save_chapter(
+  p_item_ids uuid[],
+  p_chapter_id uuid default null,
+  p_name text default null,
+  p_purpose text default null
+) returns jsonb
+language plpgsql volatile security invoker set search_path = '' as $$
+declare
+  ids uuid[] := array(select distinct unnest(coalesce(p_item_ids, '{}'::uuid[])));
+  ch_id uuid := p_chapter_id;
+  created boolean := false;
+  moved int;
+begin
+  perform __SCHEMA__.user_today();  -- needs a profile, like every other call
+  if (p_chapter_id is null) = (nullif(btrim(p_name), '') is null) then
+    raise exception 'Give either an existing chapter_id or a new Chapter name, not both.' using errcode = '22023';
+  end if;
+  if cardinality(ids) not between 1 and 50 then
+    raise exception 'Choose between 1 and 50 items to put in the Chapter.' using errcode = '22023';
+  end if;
+
+  if ch_id is null then
+    if exists (select 1 from __SCHEMA__.chapters c where lower(btrim(c.name)) = lower(btrim(p_name))) then
+      raise exception 'A Chapter named "%" already exists. Use its chapter_id instead.', btrim(p_name)
+        using errcode = '23505';
+    end if;
+    insert into __SCHEMA__.chapters (name, purpose, source)
+      values (btrim(p_name), nullif(btrim(p_purpose), ''), 'ai')
+      returning id into ch_id;
+    created := true;
+  elsif not exists (select 1 from __SCHEMA__.chapters c where c.id = ch_id) then
+    raise exception 'Chapter % was not found.', ch_id using errcode = '22023';
+  end if;
+
+  update __SCHEMA__.entry_items i set chapter_id = ch_id
+    where i.id = any(ids) and i.chapter_id is null;
+  get diagnostics moved = row_count;
+  if moved <> cardinality(ids) then
+    raise exception 'Some items were not found or already have a Chapter. Nothing was changed.'
+      using errcode = '22023';
+  end if;
+
+  return jsonb_build_object(
+    'chapter_id', ch_id,
+    'chapter', (select c.name from __SCHEMA__.chapters c where c.id = ch_id),
+    'created', created,
+    'items_moved', moved,
+    'items', (select jsonb_agg(jsonb_build_object('item_id', i.id, 'what', i.what) order by i.created_at, i.position)
+              from __SCHEMA__.entry_items i where i.chapter_id = ch_id)
+  );
+end;
+$$;
+
+
 -- ---------------------------------------------------------------- Access
 
 -- Only signed-in users (and AIs they approved) can call these; RLS still applies inside.
 revoke execute on function __SCHEMA__.user_today(), __SCHEMA__.entry_detail(__SCHEMA__.entries),
   __SCHEMA__.read_day(), __SCHEMA__.save_entry(text, jsonb, date, jsonb, jsonb),
   __SCHEMA__.save_check_in(uuid, text, text, text, text, text, date),
+  __SCHEMA__.save_chapter(uuid[], uuid, text, text),
   __SCHEMA__.read_recap(date, date) from public, anon;
 grant execute on function __SCHEMA__.user_today(), __SCHEMA__.entry_detail(__SCHEMA__.entries),
   __SCHEMA__.read_day(), __SCHEMA__.save_entry(text, jsonb, date, jsonb, jsonb),
   __SCHEMA__.save_check_in(uuid, text, text, text, text, text, date),
+  __SCHEMA__.save_chapter(uuid[], uuid, text, text),
   __SCHEMA__.read_recap(date, date) to authenticated;
