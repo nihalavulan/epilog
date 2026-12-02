@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { parseAppEnv } from '../src/config/environmentRules.ts'
+import { dbSchemaFor, parseAppEnv } from '../src/config/environmentRules.ts'
+
+describe('dbSchemaFor', () => {
+  it('keeps prod data in public and everything else in dev', () => {
+    assert.equal(dbSchemaFor('prod'), 'public')
+    assert.equal(dbSchemaFor('dev'), 'dev')
+    assert.equal(dbSchemaFor('local'), 'dev')
+  })
+})
 
 describe('parseAppEnv', () => {
   it('uses the value the deploy script set', () => {
