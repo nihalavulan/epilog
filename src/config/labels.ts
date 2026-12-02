@@ -18,28 +18,36 @@ export const envText = {
 
 /** The landing page people see before they sign in. */
 export const landingText = {
+  navHow: 'How it works',
+  navPrivacy: 'Privacy',
   signIn: 'Sign in',
   heroTitle: 'A minute a day becomes the story of your work',
   heroBody: 'Tell your AI what you did today. Epilog keeps it, groups it, and later asks what difference it made.',
   testingNote: 'Epilog is in early testing. Only approved accounts can sign in for now.',
+  scrollHint: 'See how it works',
 
-  sayTitle: 'Just say “log my day”',
-  sayBody: 'In any chat with your AI, on your Mac, the web or your phone. It asks at most two questions, saves, and shows you what it kept.',
+  // The pinned "how it works" story: one headline, three highlighted verbs, three pictures.
+  howBefore: 'Your AI',
+  howWords: ['logs', 'groups', 'follows up'],
+  howJoin: ['your day,', 'the work and', 'on what shipped'],
+  howCaptions: [
+    'Say “log my day” in any chat. It asks at most two questions, then saves your words.',
+    'Related work collects into Chapters, so a month of days reads like a story.',
+    'Two weeks after something ships, Epilog asks what difference it made, and keeps your answer.',
+  ],
+
   chatTitle: 'Your AI',
   chatUser:
     'log my day: fixed the duplicate alerts bug with Priya, reviewed the new onboarding copy, and the faster exports went live this afternoon',
   chatSaved: 'Saved to Epilog for Wednesday, 2 December.',
   chatItems: [
-    { what: 'Fixed the duplicate alerts bug, with Priya', chapter: 'Alert noise' },
-    { what: 'Reviewed the new onboarding copy', chapter: 'Onboarding' },
+    { what: 'Fixed the duplicate alerts bug, with Priya', chapter: 'Alert noise', shipped: false },
+    { what: 'Reviewed the new onboarding copy', chapter: 'Onboarding', shipped: false },
     { what: 'Faster exports went live', chapter: 'Faster exports', shipped: true },
   ],
   chatFollowUp: 'Faster exports shipped, so I’ll ask what difference it made on 16 December.',
   chatReply: 'Reply…',
 
-  storyTitle: 'Days add up to Chapters',
-  storyBody:
-    'Related work collects into Chapters. When one ships, Epilog checks back two weeks later and keeps the result in your words.',
   logTitle: 'Your log',
   logDays: [
     {
@@ -59,35 +67,84 @@ export const landingText = {
   ],
   storyChapter: 'Faster exports',
   storyChapterStatus: 'Shipped 2 Dec',
+  storyChapterItems: '6 items over 9 days',
+
+  checkInAsk: 'Faster exports shipped two weeks ago. What difference has it made?',
+  checkInAnswer: 'Exports of 10,000 rows went from 40 seconds to 6, and the support tickets about slow exports stopped.',
+  checkInSaved: 'Saved as Impact on Faster exports.',
   storyImpact: 'Exports of 10,000 rows went from 40 seconds to 6.',
   storyImpactBasis: 'Measured, 16 Dec',
 
-  panels: [
-    {
-      title: 'Your words stay yours',
-      body: 'What you say is saved word for word. A fix is added as a correction, and the original never changes.',
-    },
-    {
-      title: 'Two questions, at most',
-      body: 'If something important is missing, like why it mattered or who helped, you get one short follow-up.',
-    },
-    {
-      title: 'Impact, only when it’s real',
-      body: 'One check-in a day at most, only for work that shipped. Epilog never fills in a result for you.',
-    },
+  // The moving wall of Chapters.
+  wallTitle: 'Every day adds a page',
+  wallBody: 'Months later, the work is still there: what you did, why it mattered, and what came of it.',
+  wall: [
+    { chapter: 'Faster exports', line: 'Shipped 2 Dec', detail: 'Exports went from 40s to 6s', tone: 'wash' },
+    { chapter: 'Alert noise', line: '9 items', detail: 'Duplicate alerts grouped', tone: 'wash-plum' },
+    { chapter: 'Onboarding', line: 'In progress', detail: 'New welcome copy reviewed', tone: 'wash-teal' },
+    { chapter: 'Billing migration', line: 'Shipped 14 Nov', detail: 'No failed renewals since', tone: 'wash-amber' },
+    { chapter: 'Hiring loop', line: '4 items', detail: 'Interview guide written', tone: 'wash-lilac' },
+    { chapter: 'Mobile release', line: 'Shipped 28 Oct', detail: 'Crash rate halved', tone: 'wash-night' },
+    { chapter: 'Design system', line: '12 items', detail: 'Buttons and forms merged', tone: 'wash-teal' },
+    { chapter: 'Support review', line: 'Every Friday', detail: 'Top 5 issues shared', tone: 'wash' },
+    { chapter: 'Security audit', line: 'Shipped 3 Nov', detail: 'All findings closed', tone: 'wash-night' },
+    { chapter: 'Pricing page', line: 'In progress', detail: 'Two layouts tested', tone: 'wash-amber' },
+    { chapter: 'Data pipeline', line: '7 items', detail: 'Nightly job down to 12 min', tone: 'wash-plum' },
+    { chapter: 'Q1 planning', line: '3 items', detail: 'Roadmap draft shared', tone: 'wash-lilac' },
   ],
-  panelQuote: 'fixed the duplicate alerts bug with priya',
-  panelCorrection: 'It was Tuesday, not today.',
-  panelQuestions: ['Why did the alerts matter this week?', 'Did anyone else help?'],
-  panelCheckIn: 'Faster exports shipped two weeks ago. What difference has it made?',
-  panelCheckInAnswer: 'Support tickets about slow exports stopped.',
 
-  privateTitle: 'Private by design',
-  privatePoints: [
-    { title: 'Only you can read your log', body: 'Every Entry is locked to your account. Nobody else can see it, including other Epilog users.' },
-    { title: 'Your AI works as you', body: 'You allow it once with your own sign-in. It can add to your log, never anyone else’s.' },
-    { title: 'Disconnect any time', body: 'Remove Epilog from your AI app and its access ends. Your log stays here.' },
+  // Works wherever the person talks to their AI.
+  everywhereTitle: 'Wherever you talk to your AI',
+  everywhereBody: 'Connect Epilog once. Then “log my day” works in any new chat, on your Mac, the web or your phone.',
+  everywherePlaces: ['Claude on Mac', 'Claude on the web', 'Claude on iPhone', 'Claude on Android', 'Any new chat', 'Any time of day'],
+
+  // The dark section: headline assembles on scroll, then tabs over colour panels.
+  controlTitle: 'Your log, under your control',
+  controlTabs: [
+    {
+      tab: 'Your words',
+      panels: [
+        { title: 'Word for word', body: 'What you say is saved exactly. A fix is added as a correction; the original never changes.', card: 'words', tone: 'wash' },
+        { title: 'Two questions, at most', body: 'Only when something important is missing, like why it mattered or who helped.', card: 'questions', tone: 'wash-lilac' },
+        { title: 'Never made up', body: 'Results come from you. Epilog never fills in a number, a reason or a name.', card: 'checkin', tone: 'wash-plum' },
+      ],
+    },
+    {
+      tab: 'Your story',
+      panels: [
+        { title: 'Chapters', body: 'Related work groups itself, so you see a project, not a pile of days.', card: 'chapter', tone: 'wash-teal' },
+        { title: 'Impact', body: 'What changed after something shipped, with how you know: noticed, told or measured.', card: 'impact', tone: 'wash-amber' },
+        { title: 'Recaps on request', body: 'Ask “what did I do last week?” and get an answer from your log, nothing else.', card: 'recap', tone: 'wash' },
+      ],
+    },
+    {
+      tab: 'Your privacy',
+      panels: [
+        { title: 'Only you can read it', body: 'Every Entry is locked to your account. No other Epilog user can see it.', card: 'private', tone: 'wash-night' },
+        { title: 'Your AI works as you', body: 'You allow it once with your own sign-in. It can add to your log, never anyone else’s.', card: 'allow', tone: 'wash-lilac' },
+        { title: 'Disconnect any time', body: 'Remove Epilog from your AI app and its access ends. Your log stays here.', card: 'disconnect', tone: 'wash-plum' },
+      ],
+    },
   ],
+  cards: {
+    quote: 'fixed the duplicate alerts bug with priya',
+    correction: 'It was Tuesday, not today.',
+    questions: ['Why did the alerts matter this week?', 'Did anyone else help?'],
+    checkInAsk: 'What difference has Faster exports made?',
+    checkInAnswer: 'Too early to tell.',
+    checkInLater: 'I’ll ask again on 30 December.',
+    chapterItems: ['Moved CSV export to a background job', 'Added progress to the export screen', 'Faster exports went live'],
+    impactBasis: 'Measured',
+    recapAsk: 'what did I do last week?',
+    recapLines: ['Shipped Faster exports', 'Grouped duplicate alerts with Priya', 'Reviewed the onboarding copy'],
+    privateLabel: 'Who can see this',
+    privateValue: 'Only you',
+    allowTitle: 'Allow Claude to use your Epilog?',
+    allow: 'Allow',
+    deny: 'Deny',
+    connected: 'Epilog connector',
+    connectedOff: 'Turned off',
+  },
 
   endTitle: 'Start your log today',
   endBody: 'Sign in, connect your AI once, and say “log my day” tonight.',

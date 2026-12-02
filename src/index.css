@@ -114,6 +114,16 @@
     --wash-b: var(--color-plum);
     --wash-c: #d7a6c4;
   }
+  .wash-teal {
+    --wash-a: #0e3a40;
+    --wash-b: #1e6b72;
+    --wash-c: #a6dcd8;
+  }
+  .wash-amber {
+    --wash-a: #5a2a10;
+    --wash-b: #b5602a;
+    --wash-c: #f6c896;
+  }
   .wash-night {
     --wash-a: #0f0e22;
     --wash-b: #24205e;
@@ -220,5 +230,187 @@
   }
   .btn-line:hover {
     background: #f1f0ec;
+  }
+}
+
+/*
+ * Landing page motion. The app itself stays still; only the landing page
+ * uses these. All of it stops for people who ask for reduced motion.
+ */
+@keyframes drift {
+  from {
+    transform: rotate(-9deg) translate3d(-5%, -3%, 0) scale(1);
+  }
+  to {
+    transform: rotate(-5deg) translate3d(5%, 4%, 0) scale(1.08);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes nudge {
+  50% {
+    transform: translateY(6px);
+    opacity: 0.6;
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .wash-drift::before {
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  .rise {
+    animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .nudge {
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+  .bob {
+    animation: bob var(--t, 6s) ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+  .spin-slow {
+    animation: spin 140s linear infinite;
+  }
+  .caret::after {
+    content: '';
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: currentColor;
+    animation: blink 1s steps(1) infinite;
+  }
+
+  /* Appears when scrolled into view (the element gets .is-in). */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* Steps inside a picture that show one after another. */
+  .step {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease;
+    transition-delay: var(--d, 0ms);
+  }
+  .step.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The wall of Chapters: rows that drift sideways forever, slightly curved. */
+  .wall {
+    transform: perspective(1400px) rotateX(14deg);
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+  .marquee {
+    animation: marquee var(--dur, 60s) linear infinite;
+  }
+  .marquee-reverse {
+    animation-direction: reverse;
+  }
+  .wall:hover .marquee {
+    animation-play-state: paused;
+  }
+
+  /* Light rays from the Epilog mark. */
+  .rays {
+    background: repeating-conic-gradient(
+      from 0deg,
+      color-mix(in srgb, var(--color-indigo) 16%, transparent) 0deg 0.6deg,
+      transparent 0.6deg 7deg
+    );
+    mask-image: radial-gradient(closest-side, black 20%, transparent 100%);
+  }
+  .glow-field {
+    background:
+      radial-gradient(45% 40% at 50% 50%, color-mix(in srgb, var(--color-glow) 75%, transparent), transparent 70%),
+      radial-gradient(60% 55% at 20% 30%, color-mix(in srgb, var(--color-indigo-light) 35%, transparent), transparent 70%),
+      radial-gradient(60% 55% at 85% 75%, color-mix(in srgb, var(--color-indigo-light) 30%, transparent), transparent 70%),
+      var(--color-mist);
+  }
+
+  /* Highlighted verbs in the pinned headline. */
+  .verb-on {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .verb-0 {
+    background-image: linear-gradient(90deg, var(--color-indigo), #7a70d4);
+  }
+  .verb-1 {
+    background-image: linear-gradient(90deg, var(--color-plum), #b7719d);
+  }
+  .verb-2 {
+    background-image: linear-gradient(90deg, #1e6b72, #3c9a7a);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wash-drift::before,
+  .rise,
+  .nudge,
+  .bob,
+  .spin-slow,
+  .marquee,
+  .caret::after {
+    animation: none !important;
+  }
+  .reveal,
+  .step {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
