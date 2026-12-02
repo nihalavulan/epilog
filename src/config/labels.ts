@@ -66,3 +66,25 @@ export const connectText = {
   ],
   connectAfter: 'Then say “log my day” in any new chat, on your Mac, the web or your phone.',
 } as const
+
+/** The signed-in person's own log: what they (and their AI) saved. */
+export const logText = {
+  title: 'Your log',
+  loading: 'Loading your log…',
+  failed: "Couldn't load your log. Refresh to try again.",
+  empty: 'Nothing logged yet. Connect your AI below, then say “log my day”.',
+  emptyRange: 'Nothing logged in this period.',
+  showEarlier: 'Show earlier',
+  loadingEarlier: 'Loading…',
+  noEarlier: 'That’s everything from the last year.',
+  chaptersTitle: 'Chapters',
+  noChapter: 'No Chapter',
+  yourWords: 'Your words',
+  correction: 'Correction',
+  outcome: 'Result',
+  why: 'Why',
+  whoHelped: 'With',
+  impact: 'Impact',
+  basis: { noticed: 'noticed', feedback: 'feedback', measured: 'measured' } as Record<string, string>,
+  items: (n: number) => (n === 1 ? '1 item' : `${n} items`),
+} as const
