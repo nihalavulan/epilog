@@ -1,26 +1,224 @@
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
 @import 'tailwindcss';
 
 /*
  * Colour tokens. Raw brand values (--brand-*) are injected into :root from
  * design/logo/kit/brand.json at build time. Never put brand hex values here.
- * Fonts are system placeholders: the brand typefaces aren't chosen yet.
+ *
+ * The look: a cool, near-white page ("mist") with ink text, and one signature
+ * surface, the "dusk" wash: brand indigo, blurred into lilac and a warm glow,
+ * under a fine dot screen. It appears in the hero, the log header and the
+ * Allow access page. Everything else stays quiet.
  */
 @theme static {
   --color-indigo: var(--brand-indigo);
   --color-indigo-light: var(--brand-indigo-light);
   --color-ink: var(--brand-ink);
   --color-paper: var(--brand-paper);
+  --color-mist: #f6f6f3;
+  --color-line: #e4e3de;
+  --color-plum: #5b3a72;
+  --color-glow: #f0cdb8;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: ui-serif, 'New York', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Schibsted Grotesk Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Schibsted Grotesk Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-mist text-ink font-sans antialiased;
+    font-feature-settings: 'ss01';
+    /* The glows behind product pictures reach past the page edge on purpose. */
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Headline type: tight, medium weight, the page's voice. */
+  .display {
+    font-weight: 560;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .heading {
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  /*
+   * The dusk wash. --wash-a/b/c are the deep, middle and highlight colours;
+   * variants below swap them. ::before carries the soft diagonal streaks,
+   * ::after the dot screen, fading in from one side.
+   */
+  .wash {
+    --wash-a: #1d1a4f;
+    --wash-b: var(--color-indigo);
+    --wash-c: var(--color-indigo-light);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: white;
+    background:
+      radial-gradient(70% 55% at 85% 20%, color-mix(in srgb, var(--color-glow) 55%, transparent), transparent 70%),
+      radial-gradient(80% 70% at 0% 100%, var(--wash-a), transparent 70%),
+      linear-gradient(165deg, color-mix(in srgb, var(--wash-b) 80%, var(--wash-c)) 0%, var(--wash-b) 45%, var(--wash-a) 100%);
+  }
+  .wash::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    transform: rotate(-9deg);
+    filter: blur(28px);
+    background:
+      radial-gradient(55% 6% at 40% 22%, color-mix(in srgb, var(--wash-c) 70%, transparent), transparent),
+      radial-gradient(70% 7% at 60% 38%, color-mix(in srgb, white 30%, transparent), transparent),
+      radial-gradient(60% 8% at 35% 55%, color-mix(in srgb, var(--wash-c) 55%, transparent), transparent),
+      radial-gradient(75% 6% at 70% 70%, color-mix(in srgb, var(--wash-a) 80%, transparent), transparent),
+      radial-gradient(50% 5% at 45% 84%, color-mix(in srgb, var(--wash-c) 45%, transparent), transparent);
+  }
+  .wash::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(color-mix(in srgb, white 22%, transparent) 0.9px, transparent 1.3px);
+    background-size: 7px 7px;
+    mask-image: linear-gradient(100deg, transparent 15%, black 75%);
+    pointer-events: none;
+  }
+  .wash-lilac {
+    --wash-a: #4a3f9e;
+    --wash-b: #7a70d4;
+    --wash-c: #d9d4fb;
+  }
+  .wash-plum {
+    --wash-a: #2e1b3f;
+    --wash-b: var(--color-plum);
+    --wash-c: #d7a6c4;
+  }
+  .wash-night {
+    --wash-a: #0f0e22;
+    --wash-b: #24205e;
+    --wash-c: #6c66c4;
+  }
+
+  /* A soft glow behind a product picture, like light under a page. */
+  .halo {
+    position: relative;
+    isolation: isolate;
+  }
+  .halo::before {
+    content: '';
+    position: absolute;
+    inset: -12% -18%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-indigo-light) 55%, transparent), transparent);
+    filter: blur(20px);
+  }
+  .halo-warm::before {
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-glow) 70%, transparent), transparent);
+  }
+
+  /* A window frame for product pictures. */
+  .frame {
+    border-radius: 18px;
+    background: white;
+    border: 1px solid var(--color-line);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.8) inset,
+      0 30px 60px -30px rgb(29 26 79 / 0.35),
+      0 12px 24px -16px rgb(29 26 79 / 0.2);
+  }
+  .frame-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-line);
+    background: #f3f2ee;
+    border-radius: 18px 18px 0 0;
+  }
+  .frame-bar > i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d6d4ce;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 12.5px;
+    line-height: 20px;
+    font-weight: 500;
+    background: color-mix(in srgb, var(--color-indigo-light) 28%, white);
+    color: var(--color-indigo);
+  }
+  .chip-quiet {
+    background: #efeee9;
+    color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  }
+  .chip-shipped {
+    background: #e3f1e6;
+    color: #24613a;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 120ms, opacity 120ms;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: white;
+  }
+  .btn-ink:hover {
+    background: color-mix(in srgb, var(--color-ink) 85%, white);
+  }
+  .btn-white {
+    background: white;
+    color: var(--color-ink);
+  }
+  .btn-white:hover {
+    background: #efeef9;
+  }
+  .btn-line {
+    border: 1px solid var(--color-line);
+    background: white;
+    color: var(--color-ink);
+  }
+  .btn-line:hover {
+    background: #f1f0ec;
   }
 }

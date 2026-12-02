@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 import { mcpUrl } from '../../config/environment.ts'
 import { authText, connectText, logText } from '../../config/labels.ts'
 import { Wordmark } from '../../components/Wordmark.tsx'
@@ -7,20 +7,28 @@ import { useProfile } from '../profile/useProfile.ts'
 import { useAuth, type SignedInUser } from './authContext.ts'
 
 /** The one-time steps to connect an AI app, with this environment's MCP address. */
-function ConnectSteps({ open }: { open: boolean }) {
+function ConnectCard() {
   return (
-    <details open={open} className="mt-12 border-t border-ink/10 pt-6">
-      <summary className="cursor-pointer font-serif text-xl">{connectText.connectTitle}</summary>
-      <ol className="mt-3 list-decimal space-y-2 pl-5 text-base leading-relaxed text-ink/75">
+    <section className="rounded-2xl border border-line bg-white p-5">
+      <h3 className="heading text-xl">{connectText.connectTitle}</h3>
+      <p className="mt-1 text-sm leading-relaxed text-ink/60">{logText.connectHint}</p>
+      <ol className="mt-4 space-y-3 text-sm leading-relaxed">
         {connectText.connectSteps.map((step, i) => (
-          <li key={step}>
-            {step}
-            {i === 1 && <code className="mt-1 block break-all rounded-md bg-ink/5 px-2 py-1 font-mono text-sm text-ink select-all">{mcpUrl}</code>}
+          <li key={step} className="grid grid-cols-[22px_1fr] gap-2">
+            <span className="grid h-[22px] w-[22px] place-items-center rounded-full bg-indigo text-xs font-medium text-white">
+              {i + 1}
+            </span>
+            <span>
+              {step}
+              {i === 1 && (
+                <code className="mt-2 block break-all rounded-lg bg-mist px-3 py-2 font-mono text-xs text-ink select-all">{mcpUrl}</code>
+              )}
+            </span>
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-base leading-relaxed text-ink/75">{connectText.connectAfter}</p>
-    </details>
+      <p className="mt-4 text-sm leading-relaxed text-ink/60">{connectText.connectAfter}</p>
+    </section>
   )
 }
 
@@ -28,8 +36,6 @@ export function SignedInScreen({ user }: { user: SignedInUser }) {
   const { signOut } = useAuth()
   const profile = useProfile(user.id)
   const [signingOut, setSigningOut] = useState(false)
-  const [hasEntries, setHasEntries] = useState<boolean | null>(null)
-  const onLoaded = useCallback((has: boolean) => setHasEntries(has), [])
 
   async function leave() {
     setSigningOut(true)
@@ -38,33 +44,35 @@ export function SignedInScreen({ user }: { user: SignedInUser }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 py-10 sm:px-6 sm:py-14">
-      <header className="flex items-center justify-between gap-4 pr-14">
-        <Wordmark className="h-9 w-auto" />
-        <button
-          type="button"
-          onClick={leave}
-          disabled={signingOut}
-          className="h-9 shrink-0 rounded-lg border border-ink/20 px-3 text-sm font-medium transition hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo disabled:opacity-60"
-        >
-          {signingOut ? authText.signingOut : authText.signOut}
-        </button>
+    <div className="min-h-dvh">
+      <header className="wash">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 pt-5 sm:px-8">
+          <Wordmark tone="white" className="h-8 w-auto sm:h-9" />
+          <div className="flex items-center gap-3">
+            <span className="hidden max-w-[240px] truncate text-sm text-white/75 sm:inline">{user.email}</span>
+            <button type="button" onClick={leave} disabled={signingOut} className="btn btn-white h-9 px-3.5 text-sm">
+              {signingOut ? authText.signingOut : authText.signOut}
+            </button>
+          </div>
+        </div>
+        <div className="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20 sm:pb-16">
+          <h1 className="display text-5xl sm:text-6xl">{logText.title}</h1>
+          <p className="mt-3 text-white/75">
+            {profile.status === 'ready' ? logText.subtitle(profile.profile.timeZone) : authText.profileLoading}
+          </p>
+          <p className="mt-1 truncate text-sm text-white/60 sm:hidden">{user.email}</p>
+        </div>
       </header>
-      <p className="mt-3 break-all font-mono text-xs text-ink/60">
-        {user.email}
-        {profile.status === 'ready' && ` · ${profile.profile.timeZone}`}
-      </p>
 
-      <h2 className="mt-10 font-serif text-3xl leading-tight">{logText.title}</h2>
-      {profile.status === 'loading' && <p className="mt-6 font-mono text-sm text-ink/60">{authText.profileLoading}</p>}
-      {profile.status === 'error' && (
-        <p role="alert" className="mt-6 text-base text-red-700">
-          {authText.profileFailed}
-        </p>
-      )}
-      {profile.status === 'ready' && <LogView timeZone={profile.profile.timeZone} onLoaded={onLoaded} />}
-
-      <ConnectSteps open={hasEntries === false} />
-    </main>
+      <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+        {profile.status === 'loading' && <p className="text-ink/60">{authText.profileLoading}</p>}
+        {profile.status === 'error' && (
+          <p role="alert" className="text-base text-red-700">
+            {authText.profileFailed}
+          </p>
+        )}
+        {profile.status === 'ready' && <LogView timeZone={profile.profile.timeZone} aside={<ConnectCard />} />}
+      </main>
+    </div>
   )
 }

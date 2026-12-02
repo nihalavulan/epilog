@@ -100,9 +100,15 @@ export function groupByDay(entries: LogEntry[]): LogDay[] {
     .map(([date, list]) => ({ date, entries: [...list].sort((x, y) => x.saved_at.localeCompare(y.saved_at)) }))
 }
 
-/** One line describing where a Chapter is: in progress, shipped, and when Impact is next asked about. */
+/** Where a Chapter is: in progress, or when it shipped. */
 export function chapterStatus(chapter: LogChapter, today: string): string {
   if (chapter.status !== 'shipped' || !chapter.shipped_on) return 'In progress'
-  const shipped = `Shipped ${dayLabel(chapter.shipped_on, today).replace(/^(Today|Yesterday)$/, (w) => w.toLowerCase())}`
-  return chapter.check_in_on ? `${shipped} · Impact check-in ${dayLabel(chapter.check_in_on, today)}` : shipped
+  return `Shipped ${dayLabel(chapter.shipped_on, today).replace(/^(Today|Yesterday)$/, (w) => w.toLowerCase())}`
+}
+
+/** When Epilog next asks about a Chapter's Impact, if it will. */
+export function checkInLine(chapter: LogChapter, today: string): string | null {
+  if (!chapter.check_in_on) return null
+  const when = dayLabel(chapter.check_in_on, today)
+  return `Impact check-in ${/^(Today|Yesterday)$/.test(when) ? when.toLowerCase() : `on ${when}`}`
 }

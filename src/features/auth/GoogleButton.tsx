@@ -5,7 +5,7 @@ import { createNonce, sha256Hex } from './authRules.ts'
 import { useAuth } from './authContext.ts'
 
 /** Google's own "Continue with Google" button, drawn by Google inside this element. */
-export function GoogleButton() {
+export function GoogleButton({ onDark = false }: { onDark?: boolean }) {
   const { signInWithGoogleToken, reportError } = useAuth()
   const holder = useRef<HTMLDivElement>(null)
   const [loaded, setLoaded] = useState(false)
@@ -52,7 +52,7 @@ export function GoogleButton() {
   return (
     <div className="min-h-11">
       <div ref={holder} />
-      {!loaded && <p className="font-mono text-xs text-ink/60">{authText.googleLoading}</p>}
+      {!loaded && <p className={onDark ? 'text-sm text-white/70' : 'text-sm text-ink/60'}>{authText.googleLoading}</p>}
     </div>
   )
 }

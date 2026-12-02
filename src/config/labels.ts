@@ -16,6 +16,85 @@ export const envText = {
   local: 'Local',
 } as const
 
+/** The landing page people see before they sign in. */
+export const landingText = {
+  signIn: 'Sign in',
+  heroTitle: 'A minute a day becomes the story of your work',
+  heroBody: 'Tell your AI what you did today. Epilog keeps it, groups it, and later asks what difference it made.',
+  testingNote: 'Epilog is in early testing. Only approved accounts can sign in for now.',
+
+  sayTitle: 'Just say “log my day”',
+  sayBody: 'In any chat with your AI, on your Mac, the web or your phone. It asks at most two questions, saves, and shows you what it kept.',
+  chatTitle: 'Your AI',
+  chatUser:
+    'log my day: fixed the duplicate alerts bug with Priya, reviewed the new onboarding copy, and the faster exports went live this afternoon',
+  chatSaved: 'Saved to Epilog for Wednesday, 2 December.',
+  chatItems: [
+    { what: 'Fixed the duplicate alerts bug, with Priya', chapter: 'Alert noise' },
+    { what: 'Reviewed the new onboarding copy', chapter: 'Onboarding' },
+    { what: 'Faster exports went live', chapter: 'Faster exports', shipped: true },
+  ],
+  chatFollowUp: 'Faster exports shipped, so I’ll ask what difference it made on 16 December.',
+  chatReply: 'Reply…',
+
+  storyTitle: 'Days add up to Chapters',
+  storyBody:
+    'Related work collects into Chapters. When one ships, Epilog checks back two weeks later and keeps the result in your words.',
+  logTitle: 'Your log',
+  logDays: [
+    {
+      day: 'Today',
+      items: [
+        { what: 'Fixed the duplicate alerts bug, with Priya', chapter: 'Alert noise' },
+        { what: 'Faster exports went live', chapter: 'Faster exports' },
+      ],
+    },
+    {
+      day: 'Yesterday',
+      items: [
+        { what: 'Moved CSV export to a background job', chapter: 'Faster exports' },
+        { what: 'Ran the weekly support review', chapter: null },
+      ],
+    },
+  ],
+  storyChapter: 'Faster exports',
+  storyChapterStatus: 'Shipped 2 Dec',
+  storyImpact: 'Exports of 10,000 rows went from 40 seconds to 6.',
+  storyImpactBasis: 'Measured, 16 Dec',
+
+  panels: [
+    {
+      title: 'Your words stay yours',
+      body: 'What you say is saved word for word. A fix is added as a correction, and the original never changes.',
+    },
+    {
+      title: 'Two questions, at most',
+      body: 'If something important is missing, like why it mattered or who helped, you get one short follow-up.',
+    },
+    {
+      title: 'Impact, only when it’s real',
+      body: 'One check-in a day at most, only for work that shipped. Epilog never fills in a result for you.',
+    },
+  ],
+  panelQuote: 'fixed the duplicate alerts bug with priya',
+  panelCorrection: 'It was Tuesday, not today.',
+  panelQuestions: ['Why did the alerts matter this week?', 'Did anyone else help?'],
+  panelCheckIn: 'Faster exports shipped two weeks ago. What difference has it made?',
+  panelCheckInAnswer: 'Support tickets about slow exports stopped.',
+
+  privateTitle: 'Private by design',
+  privatePoints: [
+    { title: 'Only you can read your log', body: 'Every Entry is locked to your account. Nobody else can see it, including other Epilog users.' },
+    { title: 'Your AI works as you', body: 'You allow it once with your own sign-in. It can add to your log, never anyone else’s.' },
+    { title: 'Disconnect any time', body: 'Remove Epilog from your AI app and its access ends. Your log stays here.' },
+  ],
+
+  endTitle: 'Start your log today',
+  endBody: 'Sign in, connect your AI once, and say “log my day” tonight.',
+  endButton: 'Sign in with Google',
+  footer: 'Every story needs an epilog.',
+} as const
+
 export const authText = {
   intro: 'Turn a minute a day with your own AI into a clear story of your impact at work.',
   googleLoading: 'Loading Google sign-in…',
@@ -70,13 +149,16 @@ export const connectText = {
 /** The signed-in person's own log: what they (and their AI) saved. */
 export const logText = {
   title: 'Your log',
+  subtitle: (timeZone: string) => `Newest first, dated in ${timeZone} time.`,
   loading: 'Loading your log…',
   failed: "Couldn't load your log. Refresh to try again.",
-  empty: 'Nothing logged yet. Connect your AI below, then say “log my day”.',
+  empty: 'Nothing logged yet. Connect your AI once, then say “log my day” in any chat.',
+  emptyTitle: 'Your first day starts here',
   emptyRange: 'Nothing logged in this period.',
   showEarlier: 'Show earlier',
   loadingEarlier: 'Loading…',
   noEarlier: 'That’s everything from the last year.',
+  connectHint: 'Your AI saves here when you say “log my day”.',
   chaptersTitle: 'Chapters',
   noChapter: 'No Chapter',
   yourWords: 'Your words',

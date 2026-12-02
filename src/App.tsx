@@ -10,7 +10,7 @@ import { isConsentPath } from './features/connect/consentRules.ts'
 function Screens() {
   const { ready, user } = useAuth()
   if (!ready) {
-    return <p className="grid min-h-dvh place-items-center font-mono text-sm text-ink/60">{authText.loading}</p>
+    return <p className="grid min-h-dvh place-items-center text-ink/60">{authText.loading}</p>
   }
   if (isConsentPath(window.location.pathname)) return <ConsentScreen />
   return user ? <SignedInScreen user={user} /> : <SignInScreen />

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { addDays, chapterStatus, dateInZone, dayLabel, groupByDay, type LogEntry } from '../src/features/log/logRules.ts'
+import { addDays, chapterStatus, checkInLine, dateInZone, dayLabel, groupByDay, type LogEntry } from '../src/features/log/logRules.ts'
 
 const entry = (id: string, date: string, saved: string): LogEntry => ({
   entry_id: id,
@@ -44,9 +44,9 @@ describe('log', () => {
   it('describes where a Chapter is', () => {
     const base = { chapter_id: 'x', name: 'Alerts', purpose: null }
     assert.equal(chapterStatus({ ...base, status: 'in_progress', shipped_on: null, check_in_on: null }, '2026-12-02'), 'In progress')
-    assert.equal(
-      chapterStatus({ ...base, status: 'shipped', shipped_on: '2026-12-02', check_in_on: '2026-12-16' }, '2026-12-02'),
-      'Shipped today · Impact check-in Wed, 16 Dec',
-    )
+    const shipped = { ...base, status: 'shipped', shipped_on: '2026-12-02', check_in_on: '2026-12-16' }
+    assert.equal(chapterStatus(shipped, '2026-12-02'), 'Shipped today')
+    assert.equal(checkInLine(shipped, '2026-12-02'), 'Impact check-in on Wed, 16 Dec')
+    assert.equal(checkInLine({ ...shipped, check_in_on: null }, '2026-12-02'), null)
   })
 })

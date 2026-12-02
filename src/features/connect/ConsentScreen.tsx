@@ -15,10 +15,12 @@ type Request =
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6 py-16">
-      <Wordmark className="h-10 w-auto self-start" />
-      {children}
-    </main>
+    <div className="wash flex min-h-dvh flex-col items-center justify-center px-4 py-10">
+      <main className="flex w-full max-w-md flex-col rounded-3xl bg-white px-6 py-8 text-ink shadow-2xl sm:px-9 sm:py-10">
+        <Wordmark className="h-9 w-auto self-start" />
+        {children}
+      </main>
+    </div>
   )
 }
 
@@ -81,14 +83,14 @@ function Decide({ user, authorizationId }: { user: SignedInUser; authorizationId
 
   if (request.status === 'loading' || request.status === 'leaving') {
     return (
-      <p className="mt-10 font-mono text-sm text-ink/60">
+      <p className="mt-8 text-ink/60">
         {request.status === 'loading' ? connectText.loading : connectText.returning}
       </p>
     )
   }
   if (request.status === 'error') {
     return (
-      <p role="alert" className="mt-10 text-base text-red-700">
+      <p role="alert" className="mt-8 text-base leading-relaxed text-red-700">
         {request.message}
       </p>
     )
@@ -96,8 +98,8 @@ function Decide({ user, authorizationId }: { user: SignedInUser; authorizationId
 
   return (
     <>
-      <h1 className="mt-10 font-serif text-3xl leading-tight">{connectText.title(request.clientName)}</h1>
-      {request.appHost && <p className="mt-2 font-mono text-xs text-ink/60">{connectText.from(request.appHost)}</p>}
+      <h1 className="heading mt-8 text-3xl">{connectText.title(request.clientName)}</h1>
+      {request.appHost && <p className="mt-2 text-sm text-ink/55">{connectText.from(request.appHost)}</p>}
       <p className="mt-6 text-base leading-relaxed text-ink/75">{connectText.canDo}</p>
       <ul className="mt-3 list-disc space-y-1 pl-5 text-base leading-relaxed text-ink/75">
         {connectText.abilities.map((line) => (
@@ -106,15 +108,17 @@ function Decide({ user, authorizationId }: { user: SignedInUser; authorizationId
       </ul>
       <p className="mt-4 text-sm leading-relaxed text-ink/60">{connectText.cannotDo}</p>
 
-      <p className="mt-8 font-mono text-xs uppercase tracking-wide text-ink/60">{connectText.account}</p>
-      <p className="mt-1 break-all font-mono text-base">{user.email}</p>
+      <div className="mt-6 rounded-xl bg-mist px-4 py-3">
+        <p className="text-sm text-ink/55">{connectText.account}</p>
+        <p className="mt-0.5 break-all font-medium">{user.email}</p>
+      </div>
 
       <div className="mt-8 flex gap-3">
         <button
           type="button"
           onClick={() => void decide(true)}
           disabled={busy}
-          className="h-11 rounded-lg bg-indigo px-5 font-medium text-paper transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo disabled:opacity-60"
+          className="btn btn-ink h-11 flex-1 px-5"
         >
           {connectText.allow}
         </button>
@@ -122,7 +126,7 @@ function Decide({ user, authorizationId }: { user: SignedInUser; authorizationId
           type="button"
           onClick={() => void decide(false)}
           disabled={busy}
-          className="h-11 rounded-lg border border-ink/20 px-5 font-medium transition hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo disabled:opacity-60"
+          className="btn btn-line h-11 flex-1 px-5"
         >
           {connectText.deny}
         </button>
@@ -146,7 +150,7 @@ export function ConsentScreen() {
   if (!authorizationId) {
     return (
       <Shell>
-        <p role="alert" className="mt-10 text-base text-red-700">
+        <p role="alert" className="mt-8 text-base leading-relaxed text-red-700">
           {connectText.missingRequest}
         </p>
       </Shell>
@@ -156,9 +160,9 @@ export function ConsentScreen() {
   if (!user) {
     return (
       <Shell>
-        <h1 className="mt-10 font-serif text-3xl leading-tight">{connectText.signInTitle}</h1>
+        <h1 className="heading mt-8 text-3xl">{connectText.signInTitle}</h1>
         <p className="mt-4 text-base leading-relaxed text-ink/75">{connectText.signInBody}</p>
-        <div className="mt-10">
+        <div className="mt-8">
           <GoogleButton />
         </div>
         {error && (
