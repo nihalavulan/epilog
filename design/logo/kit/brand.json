@@ -1,0 +1,13 @@
+{
+  "name": "Epilog",
+  "tagline": "Every story needs an epilog.",
+  "domain": "epilog.in",
+  "colors": {
+    "indigo": "#2F2B78",
+    "indigoLight": "#AFA9EE",
+    "ink": "#1B1A17",
+    "paper": "#F7F2E7",
+    "black": "#000000",
+    "white": "#FFFFFF"
+  }
+}

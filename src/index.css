@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+/*
+ * Colour tokens. Raw brand values (--brand-*) are injected into :root from
+ * design/logo/kit/brand.json at build time. Never put brand hex values here.
+ * Fonts are system placeholders: the brand typefaces aren't chosen yet.
+ */
+@theme static {
+  --color-indigo: var(--brand-indigo);
+  --color-indigo-light: var(--brand-indigo-light);
+  --color-ink: var(--brand-ink);
+  --color-paper: var(--brand-paper);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: ui-serif, 'New York', Georgia, Cambria, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 617 256" width="617" height="256" role="img" aria-labelledby="title">
+<title id="title">Epilog: The Log</title>
+<path fill="#111111" fill-rule="evenodd" d="M111.27 157.05A51.5 51.5 0 1 1 127 120L105 120A29.5 29.5 0 1 0 95.99 141.22L111.27 157.05Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M35 110.1H127V129.9H35Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M151 70H173V216H151Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M151 120A51.5 51.5 0 1 1 254 120A51.5 51.5 0 1 1 151 120ZM173 120A29.5 29.5 0 1 1 232 120A29.5 29.5 0 1 1 173 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M276 70H298V170H276Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M272.92 44A14.08 14.08 0 1 1 301.08 44A14.08 14.08 0 1 1 272.92 44Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M328 22H350V170H328Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M372 120A51.5 51.5 0 1 1 475 120A51.5 51.5 0 1 1 372 120ZM388.84 119.01A33.67 33.67 0 1 1 456.18 119.01A33.67 33.67 0 1 1 388.84 119.01Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M402.7 117.03A17.83 17.83 0 1 1 438.36 117.03A17.83 17.83 0 1 1 402.7 117.03Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M490 120A51.5 51.5 0 1 1 593 120A51.5 51.5 0 1 1 490 120ZM512 120A29.5 29.5 0 1 1 571 120A29.5 29.5 0 1 1 512 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M571 70H593V168H571Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M571 120H593V166H571Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M593 166A51.5 51.5 0 0 1 500.92 197.71L518.25 184.16A29.5 29.5 0 0 0 571 166L593 166Z"/>
+</svg>

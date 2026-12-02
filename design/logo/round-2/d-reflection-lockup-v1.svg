@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 845 256" width="845" height="256" role="img" aria-labelledby="title">
+<title id="title">Epilog: Reflection</title>
+<path fill="#111111" fill-rule="evenodd" d="M36 124A92 92 0 0 1 220 124Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M69 140H187A11 11 0 0 1 198 151V151A11 11 0 0 1 187 162H69A11 11 0 0 1 58 151V151A11 11 0 0 1 69 140Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M93 176H163A11 11 0 0 1 174 187V187A11 11 0 0 1 163 198H93A11 11 0 0 1 82 187V187A11 11 0 0 1 93 176Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M117 212H139A11 11 0 0 1 150 223V223A11 11 0 0 1 139 234H117A11 11 0 0 1 106 223V223A11 11 0 0 1 117 212Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M343.27 157.05A51.5 51.5 0 1 1 359 120L339 120A31.5 31.5 0 1 0 329.38 142.66A10 10 0 0 1 343.27 157.05Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M266 111H359V129H266Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M393 70H393A10 10 0 0 1 403 80V206A10 10 0 0 1 393 216H393A10 10 0 0 1 383 206V80A10 10 0 0 1 393 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M383 120A51.5 51.5 0 1 1 486 120A51.5 51.5 0 1 1 383 120ZM403 120A31.5 31.5 0 1 1 466 120A31.5 31.5 0 1 1 403 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M518 70H518A10 10 0 0 1 528 80V160A10 10 0 0 1 518 170H518A10 10 0 0 1 508 160V80A10 10 0 0 1 518 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M505.2 44A12.8 12.8 0 1 1 530.8 44A12.8 12.8 0 1 1 505.2 44Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M568 22H568A10 10 0 0 1 578 32V160A10 10 0 0 1 568 170H568A10 10 0 0 1 558 160V32A10 10 0 0 1 568 22Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M600 120A51.5 51.5 0 1 1 703 120A51.5 51.5 0 1 1 600 120ZM620 120A31.5 31.5 0 1 1 683 120A31.5 31.5 0 1 1 620 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M718 120A51.5 51.5 0 1 1 821 120A51.5 51.5 0 1 1 718 120ZM738 120A31.5 31.5 0 1 1 801 120A31.5 31.5 0 1 1 738 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M811 70H811A10 10 0 0 1 821 80V170A10 10 0 0 1 811 180H811A10 10 0 0 1 801 170V80A10 10 0 0 1 811 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M801 120H821V166H801Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M821 166A51.5 51.5 0 0 1 728.92 197.71A10 10 0 0 1 744.68 185.39A31.5 31.5 0 0 0 801 166L821 166Z"/>
+</svg>

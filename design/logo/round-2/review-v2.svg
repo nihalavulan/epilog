@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="954" viewBox="0 0 1600 954"><defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="1600" height="954" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Round 2 working draft v2</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="744" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+<title id="c0-title">Epilog: Reflection</title>
+<path fill="#111111" fill-rule="evenodd" d="M52 124A76 76 0 0 1 204 124Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M31 140H225A11 11 0 0 1 236 151V151A11 11 0 0 1 225 162H31A11 11 0 0 1 20 151V151A11 11 0 0 1 31 140Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M79 178H201A11 11 0 0 1 212 189V189A11 11 0 0 1 201 200H79A11 11 0 0 1 68 189V189A11 11 0 0 1 79 178Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M55 216H117A11 11 0 0 1 128 227V227A11 11 0 0 1 117 238H55A11 11 0 0 1 44 227V227A11 11 0 0 1 55 216Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 841 256" x="90" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+<title id="l0-title">Epilog: Reflection</title>
+<g transform="translate(8 20) scale(0.78)">
+<path fill="#111111" fill-rule="evenodd" d="M52 124A76 76 0 0 1 204 124Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M31 140H225A11 11 0 0 1 236 151V151A11 11 0 0 1 225 162H31A11 11 0 0 1 20 151V151A11 11 0 0 1 31 140Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M79 178H201A11 11 0 0 1 212 189V189A11 11 0 0 1 201 200H79A11 11 0 0 1 68 189V189A11 11 0 0 1 79 178Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M55 216H117A11 11 0 0 1 128 227V227A11 11 0 0 1 117 238H55A11 11 0 0 1 44 227V227A11 11 0 0 1 55 216Z"/>
+</g>
+<path fill="#111111" fill-rule="evenodd" d="M343.27 157.05A51.5 51.5 0 1 1 359 120L341 120A33.5 33.5 0 1 0 330.77 144.1A9 9 0 0 1 343.27 157.05Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M265 111.9H359V128.1H265Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M392 70H392A9 9 0 0 1 401 79V207A9 9 0 0 1 392 216H392A9 9 0 0 1 383 207V79A9 9 0 0 1 392 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M383 120A51.5 51.5 0 1 1 486 120A51.5 51.5 0 1 1 383 120ZM401 120A33.5 33.5 0 1 1 468 120A33.5 33.5 0 1 1 401 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M517 70H517A9 9 0 0 1 526 79V161A9 9 0 0 1 517 170H517A9 9 0 0 1 508 161V79A9 9 0 0 1 517 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M505.48 44A11.52 11.52 0 1 1 528.52 44A11.52 11.52 0 1 1 505.48 44Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M565 22H565A9 9 0 0 1 574 31V161A9 9 0 0 1 565 170H565A9 9 0 0 1 556 161V31A9 9 0 0 1 565 22Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M596 120A51.5 51.5 0 1 1 699 120A51.5 51.5 0 1 1 596 120ZM614 120A33.5 33.5 0 1 1 681 120A33.5 33.5 0 1 1 614 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M714 120A51.5 51.5 0 1 1 817 120A51.5 51.5 0 1 1 714 120ZM732 120A33.5 33.5 0 1 1 799 120A33.5 33.5 0 1 1 732 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M808 70H808A9 9 0 0 1 817 79V170A9 9 0 0 1 808 179H808A9 9 0 0 1 799 170V79A9 9 0 0 1 808 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M799 120H817V166H799Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M817 166A51.5 51.5 0 0 1 724.92 197.71A9 9 0 0 1 739.1 186.62A33.5 33.5 0 0 0 799 166L817 166Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="90" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+<title id="s064-title">Epilog: Reflection</title>
+<path fill="#111111" fill-rule="evenodd" d="M52 124A76 76 0 0 1 204 124Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M31 140H225A11 11 0 0 1 236 151V151A11 11 0 0 1 225 162H31A11 11 0 0 1 20 151V151A11 11 0 0 1 31 140Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M79 178H201A11 11 0 0 1 212 189V189A11 11 0 0 1 201 200H79A11 11 0 0 1 68 189V189A11 11 0 0 1 79 178Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M55 216H117A11 11 0 0 1 128 227V227A11 11 0 0 1 117 238H55A11 11 0 0 1 44 227V227A11 11 0 0 1 55 216Z"/>
+</svg>
+</g><text x="122" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="180" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+<title id="s032-title">Epilog: Reflection</title>
+<path fill="#111111" fill-rule="evenodd" d="M52 124A76 76 0 0 1 204 124Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M31 140H225A11 11 0 0 1 236 151V151A11 11 0 0 1 225 162H31A11 11 0 0 1 20 151V151A11 11 0 0 1 31 140Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M79 178H201A11 11 0 0 1 212 189V189A11 11 0 0 1 201 200H79A11 11 0 0 1 68 189V189A11 11 0 0 1 79 178Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M55 216H117A11 11 0 0 1 128 227V227A11 11 0 0 1 117 238H55A11 11 0 0 1 44 227V227A11 11 0 0 1 55 216Z"/>
+</svg>
+</g><text x="196" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="238" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+<title id="s016-title">Epilog: Reflection</title>
+<path fill="#111111" fill-rule="evenodd" d="M52 124A76 76 0 0 1 204 124Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M31 140H225A11 11 0 0 1 236 151V151A11 11 0 0 1 225 162H31A11 11 0 0 1 20 151V151A11 11 0 0 1 31 140Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M79 178H201A11 11 0 0 1 212 189V189A11 11 0 0 1 201 200H79A11 11 0 0 1 68 189V189A11 11 0 0 1 79 178Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M55 216H117A11 11 0 0 1 128 227V227A11 11 0 0 1 117 238H55A11 11 0 0 1 44 227V227A11 11 0 0 1 55 216Z"/>
+</svg>
+</g><text x="246" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · Reflection</text><text x="90.0" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Draft</text><rect x="562.667" y="150" width="474.667" height="744" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+<title id="c1-title">Epilog: Bookend</title>
+<path fill="#111111" fill-rule="evenodd" d="M20 44H52V220H20Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M68 44H100V220H68ZM68 76H100V92H68Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M116 44H148V220H116Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M164 220V148A72 72 0 0 1 236 220Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 849 256" x="592.667" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+<title id="l1-title">Epilog: Bookend</title>
+<g transform="translate(8 20) scale(0.78)">
+<path fill="#111111" fill-rule="evenodd" d="M20 44H52V220H20Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M68 44H100V220H68ZM68 76H100V92H68Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M116 44H148V220H116Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M164 220V148A72 72 0 0 1 236 220Z"/>
+</g>
+<path fill="#111111" fill-rule="evenodd" d="M343.27 157.05A51.5 51.5 0 1 1 359 120L337 120A29.5 29.5 0 1 0 327.99 141.22L343.27 157.05Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M267 110.1H359V129.9H267Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M383 70H405V216H383Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M383 120A51.5 51.5 0 1 1 486 120A51.5 51.5 0 1 1 383 120ZM405 120A29.5 29.5 0 1 1 464 120A29.5 29.5 0 1 1 405 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M508 70H530V170H508Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M504.92 44A14.08 14.08 0 1 1 533.08 44A14.08 14.08 0 1 1 504.92 44Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M560 22H582V170H560Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M604 120A51.5 51.5 0 1 1 707 120A51.5 51.5 0 1 1 604 120ZM626 120A29.5 29.5 0 1 1 685 120A29.5 29.5 0 1 1 626 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M722 120A51.5 51.5 0 1 1 825 120A51.5 51.5 0 1 1 722 120ZM744 120A29.5 29.5 0 1 1 803 120A29.5 29.5 0 1 1 744 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M803 70H825V168H803Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M803 120H825V166H803Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M825 166A51.5 51.5 0 0 1 732.92 197.71L750.25 184.16A29.5 29.5 0 0 0 803 166L825 166Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="592.667" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+<title id="s164-title">Epilog: Bookend</title>
+<path fill="#111111" fill-rule="evenodd" d="M20 44H52V220H20Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M68 44H100V220H68ZM68 76H100V92H68Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M116 44H148V220H116Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M164 220V148A72 72 0 0 1 236 220Z"/>
+</svg>
+</g><text x="624.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="682.667" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+<title id="s132-title">Epilog: Bookend</title>
+<path fill="#111111" fill-rule="evenodd" d="M20 44H52V220H20Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M68 44H100V220H68ZM68 76H100V92H68Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M116 44H148V220H116Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M164 220V148A72 72 0 0 1 236 220Z"/>
+</svg>
+</g><text x="698.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="740.667" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+<title id="s116-title">Epilog: Bookend</title>
+<path fill="#111111" fill-rule="evenodd" d="M20 44H52V220H20Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M68 44H100V220H68ZM68 76H100V92H68Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M116 44H148V220H116Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M164 220V148A72 72 0 0 1 236 220Z"/>
+</svg>
+</g><text x="748.667" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Bookend</text><text x="592.6666666666667" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Draft</text><rect x="1065.33" y="150" width="474.667" height="744" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+<title id="c2-title">Epilog: Kept Word</title>
+<path fill="#111111" fill-rule="evenodd" d="M84 32H172A60 60 0 0 1 232 92V108A60 60 0 0 1 172 168H136V232L104 204L72 232V166.79A60 60 0 0 1 24 108V92A60 60 0 0 1 84 32Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 845 256" x="1095.33" y="514" width="414.667" height="120" preserveAspectRatio="xMidYMid meet">
+<title id="l2-title">Epilog: Kept Word</title>
+<g transform="translate(8 20) scale(0.78)">
+<path fill="#111111" fill-rule="evenodd" d="M84 32H172A60 60 0 0 1 232 92V108A60 60 0 0 1 172 168H136V232L104 204L72 232V166.79A60 60 0 0 1 24 108V92A60 60 0 0 1 84 32Z"/>
+</g>
+<path fill="#111111" fill-rule="evenodd" d="M343.27 157.05A51.5 51.5 0 1 1 359 120L339 120A31.5 31.5 0 1 0 329.38 142.66A10 10 0 0 1 343.27 157.05Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M266 111H359V129H266Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M393 70H393A10 10 0 0 1 403 80V206A10 10 0 0 1 393 216H393A10 10 0 0 1 383 206V80A10 10 0 0 1 393 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M383 120A51.5 51.5 0 1 1 486 120A51.5 51.5 0 1 1 383 120ZM403 120A31.5 31.5 0 1 1 466 120A31.5 31.5 0 1 1 403 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M518 70H518A10 10 0 0 1 528 80V160A10 10 0 0 1 518 170H518A10 10 0 0 1 508 160V80A10 10 0 0 1 518 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M505.2 44A12.8 12.8 0 1 1 530.8 44A12.8 12.8 0 1 1 505.2 44Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M568 22H568A10 10 0 0 1 578 32V160A10 10 0 0 1 568 170H568A10 10 0 0 1 558 160V32A10 10 0 0 1 568 22Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M600 120A51.5 51.5 0 1 1 703 120A51.5 51.5 0 1 1 600 120ZM620 120A31.5 31.5 0 1 1 683 120A31.5 31.5 0 1 1 620 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M718 120A51.5 51.5 0 1 1 821 120A51.5 51.5 0 1 1 718 120ZM738 120A31.5 31.5 0 1 1 801 120A31.5 31.5 0 1 1 738 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M811 70H811A10 10 0 0 1 821 80V170A10 10 0 0 1 811 180H811A10 10 0 0 1 801 170V80A10 10 0 0 1 811 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M801 120H821V166H801Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M821 166A51.5 51.5 0 0 1 728.92 197.71A10 10 0 0 1 744.68 185.39A31.5 31.5 0 0 0 801 166L821 166Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1095.33" y="660" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+<title id="s264-title">Epilog: Kept Word</title>
+<path fill="#111111" fill-rule="evenodd" d="M84 32H172A60 60 0 0 1 232 92V108A60 60 0 0 1 172 168H136V232L104 204L72 232V166.79A60 60 0 0 1 24 108V92A60 60 0 0 1 84 32Z"/>
+</svg>
+</g><text x="1127.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1185.33" y="692" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+<title id="s232-title">Epilog: Kept Word</title>
+<path fill="#111111" fill-rule="evenodd" d="M84 32H172A60 60 0 0 1 232 92V108A60 60 0 0 1 172 168H136V232L104 204L72 232V166.79A60 60 0 0 1 24 108V92A60 60 0 0 1 84 32Z"/>
+</svg>
+</g><text x="1201.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" viewBox="0 0 256 256" x="1243.33" y="708" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+<title id="s216-title">Epilog: Kept Word</title>
+<path fill="#111111" fill-rule="evenodd" d="M84 32H172A60 60 0 0 1 232 92V108A60 60 0 0 1 172 168H136V232L104 204L72 232V166.79A60 60 0 0 1 24 108V92A60 60 0 0 1 84 32Z"/>
+</svg>
+</g><text x="1251.33" y="744" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="780" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Kept Word</text><text x="1095.3333333333335" y="814" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Draft</text></svg>

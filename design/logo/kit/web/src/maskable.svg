@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Epilog maskable icon</title>
+  <rect width="256" height="256" fill="#2F2B78"/>
+  <path fill="#F7F2E7" fill-rule="evenodd" d="M125.56 150.97H74.06A18.68 18.68 0 0 0 104.52 157.01L116.05 168.54A34.99 34.99 0 1 1 125.56 150.97ZM74.06 136.62A18.68 18.68 0 0 1 108.56 136.62Z"/>
+  <path fill="#F7F2E7" fill-rule="evenodd" d="M141.25 77.21H177.26V162.77H199.68V177.77H138.53V162.77H160.95V92.21H141.25Z"/>
+</svg>

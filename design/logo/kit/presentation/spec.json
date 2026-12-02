@@ -1,0 +1,52 @@
+{
+  "brand": "Epilog",
+  "tagline": "Every story needs an epilog.",
+  "brief": "A one-minute daily chat with your own AI becomes a clear story of your impact at work. First for software engineers.",
+  "adjectives": [
+    "calm",
+    "honest",
+    "quietly proud"
+  ],
+  "criteria": "Shows the log in the name, feels natural to developers, stays calm, and works in one colour.",
+  "nav": [
+    "How it works",
+    "Privacy",
+    "Join the list"
+  ],
+  "mockups": [
+    "website",
+    "app-icon",
+    "readme",
+    "sticker",
+    "tote",
+    "tshirt"
+  ],
+  "brand_color": "#2F2B78",
+  "greyscale": false,
+  "final": true,
+  "round": 4,
+  "concepts": [
+    {
+      "name": "Switch",
+      "symbol": "../icon/epilog-icon-color.svg",
+      "lockup": "../wordmark/epilog-wordmark-color.svg",
+      "avatar": "../icon/epilog-icon-small-indigo.svg",
+      "symbol_on_tile": "../icon/epilog-icon-paper.svg",
+      "lockup_on_tile": "../wordmark/epilog-wordmark-paper.svg",
+      "symbol_on_dark": "../icon/epilog-icon-on-dark.svg",
+      "lockup_on_dark": "../wordmark/epilog-wordmark-on-dark.svg",
+      "idea": "One name, two voices: epi tells the story, and log switches to monospace.",
+      "rationale": [
+        "Shows the log already in the name",
+        "Familiar to developers without terminal symbols",
+        "Custom-drawn letters, with no font to license"
+      ]
+    }
+  ],
+  "recommendation": "Switch: a calm, readable wordmark with e + l as its icon and a simple e for favicons.",
+  "next_steps": [
+    "Professional trademark search",
+    "Choose brand typefaces",
+    "Design the email sign-up page"
+  ]
+}

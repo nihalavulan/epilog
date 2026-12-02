@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 256" width="841" height="256" role="img" aria-labelledby="title">
+<title id="title">Epilog: Reflection</title>
+<g transform="translate(8 20) scale(0.78)">
+<path fill="#111111" fill-rule="evenodd" d="M52 124A76 76 0 0 1 204 124Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M31 140H225A11 11 0 0 1 236 151V151A11 11 0 0 1 225 162H31A11 11 0 0 1 20 151V151A11 11 0 0 1 31 140Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M79 178H201A11 11 0 0 1 212 189V189A11 11 0 0 1 201 200H79A11 11 0 0 1 68 189V189A11 11 0 0 1 79 178Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M55 216H117A11 11 0 0 1 128 227V227A11 11 0 0 1 117 238H55A11 11 0 0 1 44 227V227A11 11 0 0 1 55 216Z"/>
+</g>
+<path fill="#111111" fill-rule="evenodd" d="M343.27 157.05A51.5 51.5 0 1 1 359 120L341 120A33.5 33.5 0 1 0 330.77 144.1A9 9 0 0 1 343.27 157.05Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M265 111.9H359V128.1H265Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M392 70H392A9 9 0 0 1 401 79V207A9 9 0 0 1 392 216H392A9 9 0 0 1 383 207V79A9 9 0 0 1 392 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M383 120A51.5 51.5 0 1 1 486 120A51.5 51.5 0 1 1 383 120ZM401 120A33.5 33.5 0 1 1 468 120A33.5 33.5 0 1 1 401 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M517 70H517A9 9 0 0 1 526 79V161A9 9 0 0 1 517 170H517A9 9 0 0 1 508 161V79A9 9 0 0 1 517 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M505.48 44A11.52 11.52 0 1 1 528.52 44A11.52 11.52 0 1 1 505.48 44Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M565 22H565A9 9 0 0 1 574 31V161A9 9 0 0 1 565 170H565A9 9 0 0 1 556 161V31A9 9 0 0 1 565 22Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M596 120A51.5 51.5 0 1 1 699 120A51.5 51.5 0 1 1 596 120ZM614 120A33.5 33.5 0 1 1 681 120A33.5 33.5 0 1 1 614 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M714 120A51.5 51.5 0 1 1 817 120A51.5 51.5 0 1 1 714 120ZM732 120A33.5 33.5 0 1 1 799 120A33.5 33.5 0 1 1 732 120Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M808 70H808A9 9 0 0 1 817 79V170A9 9 0 0 1 808 179H808A9 9 0 0 1 799 170V79A9 9 0 0 1 808 70Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M799 120H817V166H799Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M817 166A51.5 51.5 0 0 1 724.92 197.71A9 9 0 0 1 739.1 186.62A33.5 33.5 0 0 0 799 166L817 166Z"/>
+</svg>

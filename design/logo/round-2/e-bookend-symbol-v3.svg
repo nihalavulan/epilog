@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+<title id="title">Epilog: Bookend</title>
+<path fill="#111111" fill-rule="evenodd" d="M20 60H48V220H20Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M62 32H114V220H62Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M128 48H156V220H128Z"/>
+<path fill="#111111" fill-rule="evenodd" d="M170 220V154A66 66 0 0 1 236 220Z"/>
+</svg>

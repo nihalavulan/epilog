@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Epilog — Two Voices</title>
+<g transform="translate(37.58 -10.2) scale(0.66)">
+  <path fill="#111111" fill-rule="evenodd" d="M102.84 124H24.15A27.5 38.5 0 0 0 73.5 143.1V166.56A51.5 51.5 0 1 1 102.84 124ZM24.6 112A27.5 38.5 0 0 1 78.4 112Z"/>
+  <path fill="#111111" fill-rule="nonzero" d="M115 77.91L152 68V90H128Q128 83 123 83H115ZM128 78H152V212H128ZM116 216V209H123Q128 209 128 203H152Q152 209 157 209H164V216Z"/>
+  <path fill="#111111" fill-rule="evenodd" d="M151 75.86A49.5 51.5 0 1 1 151 164.14ZM151 120A25.5 38.5 0 1 1 202 120A25.5 38.5 0 1 1 151 120Z"/>
+  <path fill="#111111" fill-rule="nonzero" d="M237 77.91L274 68V90H250Q250 83 245 83H237ZM250 78H274V166H250ZM238 170V163H245Q250 163 250 157H274Q274 163 279 163H286V170Z"/>
+  <path fill="#111111" fill-rule="evenodd" d="M249 34H275V60H249Z"/>
+</g>
+<g transform="translate(22.4 95.8) scale(0.66)">
+  <path fill="#111111" fill-rule="nonzero" d="M35.5 26H56.5V170H35.5ZM10 26H45.5V47H10ZM4 149H88V170H4Z"/>
+  <path fill="#111111" fill-rule="evenodd" d="M110 120A46 51.5 0 1 1 202 120A46 51.5 0 1 1 110 120ZM131 120A25 30.5 0 1 1 181 120A25 30.5 0 1 1 131 120Z"/>
+  <path fill="#111111" fill-rule="evenodd" d="M300 77.89A49.5 51.5 0 1 0 300 162.11ZM243 120A28.5 30.5 0 1 1 300 120A28.5 30.5 0 1 1 243 120Z"/>
+  <path fill="#111111" fill-rule="evenodd" d="M299 70H320V176C320 206 285 218 257 218C239 218 227 213 221 206L229 183C237 192 245 197 257 197C283 197 299 187 299 174Z"/>
+</g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Epilog app icon, full square</title>
+  <rect width="256" height="256" fill="#2F2B78"/>
+  <path fill="#F7F2E7" fill-rule="evenodd" d="M125.03 155.89H62.5A22.69 22.69 0 0 0 99.49 163.22L113.49 177.23A42.49 42.49 0 1 1 125.03 155.89ZM62.5 138.47A22.69 22.69 0 0 1 104.4 138.47Z"/>
+  <path fill="#F7F2E7" fill-rule="evenodd" d="M144.09 66.33H187.81V170.22H215.04V188.43H140.79V170.22H168.01V84.55H144.09Z"/>
+</svg>
