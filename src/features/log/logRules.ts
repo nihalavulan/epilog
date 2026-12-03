@@ -50,7 +50,7 @@ export interface Log {
 }
 
 /** How many days the log shows at first, and adds with each "Show earlier". */
-export const LOG_PAGE_DAYS = 30
+export const LOG_PAGE_DAYS = 120
 
 /** The calendar date (YYYY-MM-DD) at `now` in a time zone, e.g. "Asia/Kolkata". */
 export function dateInZone(now: Date, timeZone: string): string {
@@ -111,4 +111,122 @@ export function checkInLine(chapter: LogChapter, today: string): string | null {
   if (!chapter.check_in_on) return null
   const when = dayLabel(chapter.check_in_on, today)
   return `Impact check-in ${/^(Today|Yesterday)$/.test(when) ? when.toLowerCase() : `on ${when}`}`
+}
+
+/* ---------- Timeline: days gathered into weeks and months ---------- */
+
+export function itemCount(entries: LogEntry[]): number {
+  return entries.reduce((n, e) => n + e.items.length, 0)
+}
+
+/** The Monday of the week a date falls in. */
+export function weekStart(date: string): string {
+  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay()
+  return addDays(date, -((weekday + 6) % 7))
+}
+
+/** A week's dates, short: "23 – 29 Nov", or "30 Nov – 6 Dec" across months. */
+export function weekRange(start: string): string {
+  const end = addDays(start, 6)
+  const a = new Date(`${start}T00:00:00Z`)
+  const b = new Date(`${end}T00:00:00Z`)
+  const sameMonth = a.getUTCMonth() === b.getUTCMonth()
+  return sameMonth
+    ? `${a.getUTCDate()} – ${b.getUTCDate()} ${MONTHS[b.getUTCMonth()]}`
+    : `${a.getUTCDate()} ${MONTHS[a.getUTCMonth()]} – ${b.getUTCDate()} ${MONTHS[b.getUTCMonth()]}`
+}
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+/** "December", or "November 2025" when it isn't this year. */
+export function monthLabel(month: string, today: string): string {
+  const name = MONTH_NAMES[Number(month.slice(5, 7)) - 1]
+  return month.slice(0, 4) === today.slice(0, 4) ? name : `${name} ${month.slice(0, 4)}`
+}
+
+export interface LogWeek {
+  /** Monday, YYYY-MM-DD. */
+  start: string
+  days: LogDay[]
+  items: number
+  /** Chapters touched this week, most items first. */
+  chapters: string[]
+  /** Chapters that shipped this week. */
+  shipped: string[]
+}
+
+export interface LogMonth {
+  /** YYYY-MM. */
+  month: string
+  weeks: LogWeek[]
+  items: number
+  days: number
+}
+
+/**
+ * Days (newest first) gathered into weeks, and weeks into months. A week that
+ * spans two months sits under the month of its newest logged day.
+ */
+export function groupTimeline(days: LogDay[], chapters: LogChapter[]): LogMonth[] {
+  const weeks = new Map<string, LogDay[]>()
+  for (const day of days) {
+    const start = weekStart(day.date)
+    weeks.set(start, [...(weeks.get(start) ?? []), day])
+  }
+  const months = new Map<string, LogWeek[]>()
+  for (const [start, list] of weeks) {
+    const count = new Map<string, number>()
+    for (const d of list) for (const e of d.entries) for (const i of e.items) if (i.chapter) count.set(i.chapter, (count.get(i.chapter) ?? 0) + 1)
+    const end = addDays(start, 6)
+    const week: LogWeek = {
+      start,
+      days: list,
+      items: list.reduce((n, d) => n + itemCount(d.entries), 0),
+      chapters: [...count.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name),
+      shipped: chapters.filter((c) => c.shipped_on && c.shipped_on >= start && c.shipped_on <= end).map((c) => c.name),
+    }
+    const month = list[0].date.slice(0, 7)
+    months.set(month, [...(months.get(month) ?? []), week])
+  }
+  return [...months.entries()].map(([month, list]) => ({
+    month,
+    weeks: list,
+    items: list.reduce((n, w) => n + w.items, 0),
+    days: list.reduce((n, w) => n + w.days.length, 0),
+  }))
+}
+
+/** Only the items in one Chapter; days and Entries left empty are dropped. */
+export function filterByChapter(days: LogDay[], chapter: string | null): LogDay[] {
+  if (!chapter) return days
+  return days
+    .map((day) => ({
+      ...day,
+      entries: day.entries
+        .map((e) => ({ ...e, items: e.items.filter((i) => i.chapter === chapter) }))
+        .filter((e) => e.items.length > 0),
+    }))
+    .filter((day) => day.entries.length > 0)
+}
+
+export interface ActivityCell {
+  date: string
+  items: number
+  /** False for days outside what's been loaded, or still to come. */
+  inRange: boolean
+}
+
+/** A calendar of item counts: one column per week (oldest first), Monday to Sunday. */
+export function activityGrid(from: string, today: string, days: LogDay[]): ActivityCell[][] {
+  const counts = new Map(days.map((d) => [d.date, itemCount(d.entries)]))
+  const columns: ActivityCell[][] = []
+  for (let start = weekStart(from); start <= today; start = addDays(start, 7)) {
+    columns.push(
+      Array.from({ length: 7 }, (_, i) => {
+        const date = addDays(start, i)
+        return { date, items: counts.get(date) ?? 0, inRange: date >= from && date <= today }
+      }),
+    )
+  }
+  return columns
 }

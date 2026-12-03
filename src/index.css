@@ -231,6 +231,129 @@
   .btn-line:hover {
     background: #f1f0ec;
   }
+
+  /* The log timeline: a calendar of activity, weeks that open and close, and a rail of days. */
+  .cal {
+    --cal: 13px;
+  }
+  @media (min-width: 640px) {
+    .cal {
+      --cal: 17px;
+    }
+  }
+  .cal-cell {
+    display: block;
+    width: var(--cal, 13px);
+    height: var(--cal, 13px);
+    border-radius: 3px;
+  }
+  .cal-label {
+    height: var(--cal);
+    line-height: var(--cal);
+  }
+  .cal-0 {
+    background: #ecebe6;
+  }
+  .cal-1 {
+    background: color-mix(in srgb, var(--color-indigo) 28%, white);
+  }
+  .cal-2 {
+    background: color-mix(in srgb, var(--color-indigo) 55%, white);
+  }
+  .cal-3 {
+    background: var(--color-indigo);
+  }
+  .cal-out {
+    background: transparent;
+  }
+  button.cal-cell:not(:disabled) {
+    cursor: pointer;
+  }
+  button.cal-cell:not(:disabled):hover {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 1px;
+  }
+  .cal-today {
+    box-shadow: 0 0 0 1.5px var(--color-glow) inset, 0 0 0 1px var(--color-ink);
+  }
+
+  .tl-week {
+    border-radius: 16px;
+    border: 1px solid var(--color-line);
+    background: white;
+    transition: box-shadow 150ms;
+  }
+  .tl-week:not(.tl-week-open) {
+    background: color-mix(in srgb, white 70%, transparent);
+  }
+  .tl-week-open {
+    box-shadow: 0 12px 30px -22px rgb(29 26 79 / 0.35);
+  }
+  .tl-week-head {
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    text-align: left;
+    border-radius: 16px;
+  }
+  .tl-week-head:hover {
+    background: #faf9f6;
+  }
+  .tl-week-head > span:first-child {
+    margin-top: 3px;
+  }
+  @media (min-width: 640px) {
+    .tl-week-head {
+      padding: 14px 20px;
+    }
+  }
+
+  /* The rail: a line down the left with a dot for each day. */
+  .tl-rail {
+    position: relative;
+    padding-left: 26px;
+  }
+  .tl-rail::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(var(--color-indigo-light), var(--color-line));
+  }
+  .tl-day {
+    position: relative;
+    padding: 2px 0 18px;
+    border-radius: 10px;
+    transition: background-color 400ms;
+  }
+  .tl-day:last-child {
+    padding-bottom: 0;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -26px;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--color-indigo);
+  }
+  .tl-dot-today {
+    background: var(--color-indigo);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-indigo-light) 45%, transparent);
+  }
+  .tl-item {
+    border-left: 2px solid transparent;
+  }
+  .tl-flash {
+    background: color-mix(in srgb, var(--color-glow) 45%, transparent);
+  }
 }
 
 /*
