@@ -46,7 +46,10 @@ Database changes are still applied by hand, before the push that needs them.
 
 `deploy.sh` refuses to deploy from the wrong branch or with uncommitted
 changes, runs the tests and lint, builds, and rsyncs `dist/` to the server.
-No Caddy reload is needed for a normal deploy.
+No Caddy reload is needed for a normal deploy. If the site's block is missing
+from `/etc/caddy/Caddyfile`, the deploy adds it from its snippet
+(`deploy/caddy-site.sh`): backup, `caddy validate`, then reload, or the backup
+is put back and the deploy stops. Existing blocks are never changed.
 
 ## Settings and data
 

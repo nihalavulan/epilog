@@ -27,9 +27,10 @@ Do it on dev first, check everything, then prod.
 
 1. **DNS** at the `epilog.in` registrar: A records for `@` (epilog.in),
    `www`, `dev`, `mcp` and `dev-mcp` → the server's address.
-2. **Caddy** on the server: add site blocks for the new names (copy the
-   `deploy/Caddyfile.*-snippet` files with the new names), then
-   `sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy`.
+2. **Caddy** on the server: change the address in each `deploy/Caddyfile.*-snippet`.
+   The next deploy adds any site block that's missing (`deploy/caddy-site.sh`:
+   back up, validate, reload, or put the backup back). It never edits a block
+   that's already there, so the old-address redirects below are added by hand.
    - `www.epilog.in` → redirect to `epilog.in`.
    - Old web addresses (`epilog.flyziyara.com`, `dev-epilog.flyziyara.com`) →
      permanent redirect to the new ones.
@@ -87,3 +88,4 @@ Before anyone outside the test group signs in:
 
 - 2026-12-02: `epilog`, `dev-epilog`, `dev-epilog-mcp` DNS records and Caddy blocks; Google JavaScript origins for both web addresses.
 - 2026-12-03: `epilog-mcp` DNS record added; v0.2.0 released to prod.
+- 2026-12-03: deploys add their own Caddy site block when it's missing.

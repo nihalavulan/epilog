@@ -70,7 +70,7 @@ jobs:
         run: |
           # A manual run, a new branch or an unknown base deploys it anyway.
           if [ "$GITHUB_EVENT_NAME" != push ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
-             || ! git diff --quiet "$BEFORE" HEAD -- mcp-server deploy/deploy-mcp.sh; then
+             || ! git diff --quiet "$BEFORE" HEAD -- mcp-server deploy/deploy-mcp.sh deploy/caddy-site.sh deploy/Caddyfile.epilog-mcp-snippet deploy/Caddyfile.epilog-mcp-dev-snippet; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"

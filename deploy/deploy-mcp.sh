@@ -11,8 +11,8 @@ set -euo pipefail
 
 TARGET="${1:-}"
 case "$TARGET" in
-  prod) BRANCH="main"; NAME="epilog-mcp";     PORT=4100; HOST_NAME="epilog-mcp.flyziyara.com" ;;
-  dev)  BRANCH="dev";  NAME="epilog-mcp-dev"; PORT=4101; HOST_NAME="dev-epilog-mcp.flyziyara.com" ;;
+  prod) BRANCH="main"; NAME="epilog-mcp";     PORT=4100; HOST_NAME="epilog-mcp.flyziyara.com";     SNIPPET="deploy/Caddyfile.epilog-mcp-snippet" ;;
+  dev)  BRANCH="dev";  NAME="epilog-mcp-dev"; PORT=4101; HOST_NAME="dev-epilog-mcp.flyziyara.com"; SNIPPET="deploy/Caddyfile.epilog-mcp-dev-snippet" ;;
   *) echo "Usage: bash deploy/deploy-mcp.sh prod|dev" >&2; exit 1 ;;
 esac
 REMOTE_DIR="/opt/$NAME"
@@ -77,4 +77,9 @@ rm -f "/tmp/$NAME.config.cjs"
 echo "==> (Re)starting $NAME under pm2"
 ssh -i "$KEY" "$HOST" "cd $REMOTE_DIR && pm2 startOrReload ecosystem.config.cjs --update-env && pm2 save >/dev/null && sleep 2 && curl -fsS -H 'Host: $HOST_NAME' http://127.0.0.1:$PORT/healthz"
 echo
+
+# Adds the public address to Caddy only if it isn't there yet (see deploy/caddy-site.sh).
+. deploy/caddy-site.sh
+ensure_caddy_site "$SNIPPET"
+
 echo "==> Done. $TARGET MCP is live at $PUBLIC_URL ($COMMIT)"
