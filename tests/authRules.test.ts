@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { createNonce, readAuthError, sha256Hex, withoutAuthParams } from '../src/features/auth/authRules.ts'
+import { createNonce, initialsFor, readAuthError, readProfileMeta, sha256Hex, withoutAuthParams } from '../src/features/auth/authRules.ts'
 
 describe('nonce', () => {
   it('is random 64-character hex by default', () => {
@@ -41,5 +41,30 @@ describe('withoutAuthParams', () => {
   it('drops a token #fragment but keeps an ordinary one', () => {
     assert.equal(withoutAuthParams(`${BASE}#access_token=t&refresh_token=r`), BASE)
     assert.equal(withoutAuthParams(`${BASE}#about`), `${BASE}#about`)
+  })
+})
+
+describe('avatar', () => {
+  it('reads the name and picture Google provides', () => {
+    assert.deepEqual(readProfileMeta({ full_name: ' Nora Lind ', avatar_url: 'https://lh3.googleusercontent.com/a/x' }), {
+      name: 'Nora Lind',
+      avatarUrl: 'https://lh3.googleusercontent.com/a/x',
+    })
+    assert.deepEqual(readProfileMeta({ name: 'Nora', picture: 'https://example.com/p.png' }), {
+      name: 'Nora',
+      avatarUrl: 'https://example.com/p.png',
+    })
+  })
+
+  it('ignores missing, odd or non-https values', () => {
+    assert.deepEqual(readProfileMeta(undefined), { name: '', avatarUrl: null })
+    assert.deepEqual(readProfileMeta({ full_name: 42, avatar_url: 'javascript:alert(1)' }), { name: '', avatarUrl: null })
+  })
+
+  it('makes initials from the name, else the email', () => {
+    assert.equal(initialsFor('Nora Ann Lind', 'n@x.com'), 'NL')
+    assert.equal(initialsFor('nora', 'n@x.com'), 'N')
+    assert.equal(initialsFor('', 'zed@x.com'), 'Z')
+    assert.equal(initialsFor('', ''), '?')
   })
 })

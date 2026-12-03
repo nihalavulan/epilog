@@ -39,3 +39,20 @@ export function withoutAuthParams(href: string): string {
   const authHash = AUTH_PARAMS.some((key) => hash.has(key)) || hash.has('access_token')
   return `${url.origin}${url.pathname}${url.search}${authHash ? '' : url.hash}`
 }
+
+/** The name and picture Google puts in the account's metadata, read defensively. */
+export function readProfileMeta(meta: Record<string, unknown> | undefined): { name: string; avatarUrl: string | null } {
+  const text = (key: string) => (typeof meta?.[key] === 'string' ? (meta[key] as string).trim() : '')
+  const name = text('full_name') || text('name')
+  const url = text('avatar_url') || text('picture')
+  return { name, avatarUrl: url.startsWith('https://') ? url : null }
+}
+
+/** One or two letters for the avatar when there is no picture: from the name, else the email. */
+export function initialsFor(name: string, email: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean)
+  if (words.length >= 2) return (words[0][0] + words[words.length - 1][0]).toUpperCase()
+  if (words.length === 1) return words[0][0].toUpperCase()
+  const first = email.trim()[0]
+  return first ? first.toUpperCase() : '?'
+}

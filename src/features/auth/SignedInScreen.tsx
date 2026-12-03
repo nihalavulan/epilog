@@ -1,10 +1,10 @@
-import { useState } from 'react'
 import { mcpUrl } from '../../config/environment.ts'
 import { authText, connectText, logText } from '../../config/labels.ts'
 import { Wordmark } from '../../components/Wordmark.tsx'
 import { LogView } from '../log/LogView.tsx'
 import { useProfile } from '../profile/useProfile.ts'
-import { useAuth, type SignedInUser } from './authContext.ts'
+import { type SignedInUser } from './authContext.ts'
+import { AccountMenu } from './AccountMenu.tsx'
 
 /** The one-time steps to connect an AI app, with this environment's MCP address. */
 function ConnectCard() {
@@ -33,34 +33,20 @@ function ConnectCard() {
 }
 
 export function SignedInScreen({ user }: { user: SignedInUser }) {
-  const { signOut } = useAuth()
   const profile = useProfile(user.id)
-  const [signingOut, setSigningOut] = useState(false)
-
-  async function leave() {
-    setSigningOut(true)
-    await signOut()
-    setSigningOut(false)
-  }
 
   return (
     <div className="min-h-dvh">
       <header className="wash">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 pt-5 sm:px-8">
           <Wordmark tone="white" className="h-8 w-auto sm:h-9" />
-          <div className="flex items-center gap-3">
-            <span className="hidden max-w-[240px] truncate text-sm text-white/75 sm:inline">{user.email}</span>
-            <button type="button" onClick={leave} disabled={signingOut} className="btn btn-white h-9 px-3.5 text-sm">
-              {signingOut ? authText.signingOut : authText.signOut}
-            </button>
-          </div>
+          <AccountMenu user={user} />
         </div>
         <div className="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 sm:pt-20 sm:pb-16">
           <h1 className="display text-5xl sm:text-6xl">{logText.title}</h1>
           <p className="mt-3 text-white/75">
             {profile.status === 'ready' ? logText.subtitle(profile.profile.timeZone) : authText.profileLoading}
           </p>
-          <p className="mt-1 truncate text-sm text-white/60 sm:hidden">{user.email}</p>
         </div>
       </header>
 

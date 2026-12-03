@@ -3,6 +3,10 @@ import { createContext, useContext } from 'react'
 export interface SignedInUser {
   id: string
   email: string
+  /** The name from Google, or '' when there is none. */
+  name: string
+  /** Google's profile picture, or null: the avatar then shows initials. */
+  avatarUrl: string | null
 }
 
 export interface AuthStore {

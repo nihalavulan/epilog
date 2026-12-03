@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import type { Session } from '@supabase/supabase-js'
 import { authText } from '../../config/labels.ts'
 import { supabase, supabaseConfigured } from '../../lib/supabase.ts'
-import { readAuthError, withoutAuthParams } from './authRules.ts'
+import { readAuthError, readProfileMeta, withoutAuthParams } from './authRules.ts'
 import { AuthContext, type AuthStore, type SignedInUser } from './authContext.ts'
 
 /**
@@ -64,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const user = useMemo<SignedInUser | null>(() => {
     const u = session?.user
-    return u ? { id: u.id, email: u.email ?? '' } : null
+    return u ? { id: u.id, email: u.email ?? '', ...readProfileMeta(u.user_metadata) } : null
   }, [session])
 
   const store = useMemo<AuthStore>(

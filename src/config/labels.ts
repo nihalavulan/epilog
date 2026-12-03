@@ -163,6 +163,7 @@ export const authText = {
   profileLoading: 'Setting up your account…',
   profileFailed: "Couldn't load your account details. Refresh to try again.",
   signOut: 'Sign out',
+  accountMenu: 'Account menu',
   signingOut: 'Signing out…',
   loading: 'Loading…',
   googleFailed: "Couldn't sign in with Google. Please try again.",
