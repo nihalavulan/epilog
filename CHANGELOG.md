@@ -4,6 +4,18 @@ Releases go to prod (https://epilog.flyziyara.com) from `main`, and each one is
 tagged `vX.Y.Z`. Database changes listed here were applied to prod (`public`)
 before the app was deployed.
 
+## Unreleased (on dev)
+
+- **MCP server:** connect Claude or another AI app once, then say “log my day”.
+  Tools to save and read your log, and `save_chapter` to group saved items
+  later. Every call runs as you, so row level security applies.
+- **Allow access page** for AI apps connecting to Epilog.
+- **Landing page and new look**, with scroll motion on the landing page only.
+- **Your log as a timeline:** months, then weeks you can open and close, then
+  days; a calendar of the last 120 days to jump to any day; filter by Chapter.
+  `/preview/log` on dev shows it with 120 days of sample data.
+- **Automatic deploys:** pushing `dev` deploys dev, pushing `main` deploys prod.
+
 ## v0.1.0 (2026-12-02)
 
 The first release: sign-in, accounts and the database, ready for Phase 0.
