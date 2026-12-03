@@ -14,7 +14,16 @@ Epilog is a static build, so there is **no Node process or pm2 entry** on the
 server: Caddy serves the files and handles HTTPS. The dev site shows a **Dev**
 badge and asks search engines not to index it. `npm run dev` on a Mac shows **Local**.
 
-## Everyday workflow
+## Automatic deploys (GitHub Actions)
+
+Every push deploys itself: `dev` → dev, `main` → prod
+(`.github/workflows/deploy.yml`). It runs `deploy/deploy.sh`, and
+`deploy/deploy-mcp.sh` when `mcp-server/` changed, so tests and lint still
+gate every deploy. It needs one secret, `DEPLOY_SSH_KEY`, and the three public
+`VITE_*` values as repository variables (listed at the top of the workflow).
+Database changes are still applied by hand, before the push that needs them.
+
+## Everyday workflow (manual, from a Mac)
 
 1. Work on `dev` (or a feature branch merged into `dev`).
 2. Deploy and check it on dev:

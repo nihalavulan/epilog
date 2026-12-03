@@ -1,0 +1,88 @@
+# Deploys Epilog on every push: dev → https://dev-epilog.flyziyara.com, main → https://epilog.flyziyara.com.
+# It runs the same scripts as a manual deploy (deploy/deploy.sh and deploy/deploy-mcp.sh),
+# which test, lint and build first, so a failing check stops the deploy.
+#
+# Needs, in GitHub → Settings → Secrets and variables → Actions:
+#   Secret   DEPLOY_SSH_KEY                 the private key for the EC2 host (the .pem file's contents)
+#   Variable VITE_SUPABASE_URL              public
+#   Variable VITE_SUPABASE_PUBLISHABLE_KEY  public (sb_publishable_..., never a secret key)
+#   Variable VITE_GOOGLE_CLIENT_ID          public
+# Optional variable DEPLOY_HOST (default ubuntu@3.108.74.113).
+name: Deploy
+
+on:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TARGET: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Settings and SSH key
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+        run: |
+          test -n "$SSH_KEY" || { echo "::error::Add the DEPLOY_SSH_KEY secret"; exit 1; }
+          test -n "$SUPABASE_URL" && test -n "$SUPABASE_KEY" && test -n "$GOOGLE_CLIENT_ID" \
+            || { echo "::error::Add the VITE_* repository variables"; exit 1; }
+          printf 'VITE_SUPABASE_URL=%s\nVITE_SUPABASE_PUBLISHABLE_KEY=%s\nVITE_GOOGLE_CLIENT_ID=%s\n' \
+            "$SUPABASE_URL" "$SUPABASE_KEY" "$GOOGLE_CLIENT_ID" > .env.local
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > "$RUNNER_TEMP/deploy-key.pem"
+          chmod 600 "$RUNNER_TEMP/deploy-key.pem"
+          printf 'Host *\n  StrictHostKeyChecking accept-new\n' > ~/.ssh/config
+
+      - run: npm ci
+
+      - name: Deploy the web app
+        env:
+          DEPLOY_KEY: ${{ runner.temp }}/deploy-key.pem
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST || 'ubuntu@3.108.74.113' }}
+        run: bash deploy/deploy.sh "$TARGET"
+
+      - name: Did the MCP server change in this push?
+        id: mcp
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # A manual run, a new branch or an unknown base deploys it anyway.
+          if [ "$GITHUB_EVENT_NAME" != push ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
+             || ! git diff --quiet "$BEFORE" HEAD -- mcp-server deploy/deploy-mcp.sh; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy the MCP server
+        if: steps.mcp.outputs.changed == 'true'
+        env:
+          DEPLOY_KEY: ${{ runner.temp }}/deploy-key.pem
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST || 'ubuntu@3.108.74.113' }}
+        run: bash deploy/deploy-mcp.sh "$TARGET"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/deploy-key.pem"
