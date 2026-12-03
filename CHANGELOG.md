@@ -4,7 +4,9 @@ Releases go to prod (https://epilog.flyziyara.com) from `main`, and each one is
 tagged `vX.Y.Z`. Database changes listed here were applied to prod (`public`)
 before the app was deployed.
 
-## Unreleased (on dev)
+## v0.2.0 (2026-12-03)
+
+Connect your AI and see your log.
 
 - **MCP server:** connect Claude or another AI app once, then say “log my day”.
   Tools to save and read your log, and `save_chapter` to group saved items
@@ -15,6 +17,8 @@ before the app was deployed.
   days; a calendar of the last 120 days to jump to any day; filter by Chapter.
   `/preview/log` on dev shows it with 120 days of sample data.
 - **Automatic deploys:** pushing `dev` deploys dev, pushing `main` deploys prod.
+- **Database (`002_mcp`):** the functions the MCP server and the log use, all
+  running as the signed-in user. 22 checks passed on dev and prod.
 
 ## v0.1.0 (2026-12-02)
 
