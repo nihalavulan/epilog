@@ -4,6 +4,12 @@ Releases go to prod (https://epilog.flyziyara.com) from `main`, and each one is
 tagged `vX.Y.Z`. Database changes listed here were applied to prod (`public`)
 before the app was deployed.
 
+## v0.2.1 (2026-12-03)
+
+- **The prod MCP address works:** deploys now add their own Caddy site block
+  when it's missing (backup, validate, reload, or put the backup back).
+- **Go-live checklist** (`deploy/GO-LIVE.md`) and `CLAUDE.md` with how we work.
+
 ## v0.2.0 (2026-12-03)
 
 Connect your AI and see your log.
