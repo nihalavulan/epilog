@@ -7,7 +7,8 @@ Two environments, each deployed from its own branch:
 | **prod** | `main` | https://epilog.flyziyara.com | `/var/www/epilog` |
 | **dev** | `dev` | https://dev-epilog.flyziyara.com | `/var/www/epilog-dev` |
 
-The `flyziyara.com` addresses are temporary. The real domain will be `epilog.in`.
+The `flyziyara.com` addresses are temporary. The real domain will be `epilog.in`:
+see [GO-LIVE.md](GO-LIVE.md) for everything to change then.
 
 Both run on the shared EC2 host `3.108.74.113`, alongside todo, aos and ziyar.
 Epilog is a static build, so there is **no Node process or pm2 entry** on the
@@ -65,16 +66,13 @@ creating one: the free plan allows two active projects).
    `deploy/Caddyfile.epilog-dev-snippet` (dev) appended to `/etc/caddy/Caddyfile`,
    then `caddy validate` and `systemctl reload caddy`. Previous versions are backed
    up next to it as `Caddyfile.bak.<timestamp>`.
-2. DNS at GoDaddy (`flyziyara.com`): **A records** `epilog` and `dev-epilog` → `3.108.74.113`.
+2. DNS at GoDaddy (`flyziyara.com`): **A records** `epilog`, `dev-epilog`, `epilog-mcp` and `dev-epilog-mcp` → `3.108.74.113`.
    Caddy issues each certificate automatically once the record resolves.
 3. Google Cloud (project `epilog-516507`) → Clients → "Epilog web (Supabase)":
    both addresses added to Authorized JavaScript origins, so Google's sign-in
    button works on each site.
 
-## Moving to epilog.in later
+## Moving to epilog.in, and going live
 
-1. Add DNS records for `epilog.in` (and, for example, `dev.epilog.in`).
-2. Change the site addresses in `/etc/caddy/Caddyfile` and the snippets, then
-   `sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy`.
-3. Add the new addresses to the Google client's JavaScript origins.
-4. Update the addresses in `deploy/deploy.sh` and this file.
+See [GO-LIVE.md](GO-LIVE.md): every temporary address and shortcut, and what
+to change when we move to our own domain and open Epilog to customers.
