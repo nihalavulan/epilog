@@ -35,3 +35,4 @@ Exposed schemas**.
 |---|---|---|
 | `001_init` | 2026-12-02, 16 checks passed | 2026-12-02 (v0.1.0), 16 checks passed |
 | `002_mcp` | 2026-12-02, 22 checks passed | 2026-12-03 (v0.2.0), 22 checks passed |
+| `003_days_off` | 2026-12-06, 7 checks passed | not yet |
