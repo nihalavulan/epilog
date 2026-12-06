@@ -263,6 +263,10 @@
   .cal-3 {
     background: var(--color-indigo);
   }
+  /* A day off that wasn't logged: soft stripes, so it reads as rest, not a gap. */
+  .cal-off {
+    background: repeating-linear-gradient(135deg, #e4def3 0 2px, #f6f4fb 2px 4px);
+  }
   .cal-out {
     background: transparent;
   }

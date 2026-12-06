@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { labels, logText } from '../../config/labels.ts'
+import { daysOffText, labels, logText } from '../../config/labels.ts'
+import { isRestDay, isWeekendOnly, MONDAY_FIRST, streak, WEEKDAY_SHORT, WEEKEND, type Weekday } from './activityRules.ts'
+import { DaysOffSetting } from './DaysOffSetting.tsx'
 import { fetchLog } from './logRemote.ts'
 import {
   activityGrid,
@@ -66,7 +68,26 @@ function level(items: number): string {
 
 const ROW_LABELS = ['Mon', '', 'Wed', '', 'Fri', '', '']
 
-function Summary({ log, days, onPick }: { log: Log; days: LogDay[]; onPick: (date: string) => void }) {
+/** Row labels: the usual Mon, Wed, Fri, plus every day off, so the rest rows are named. */
+function rowLabel(row: number, daysOff: Weekday[]): { text: string; off: boolean } {
+  const day = MONDAY_FIRST[row]
+  const off = daysOff.includes(day)
+  return { text: off ? WEEKDAY_SHORT[day] : ROW_LABELS[row], off }
+}
+
+function Summary({
+  log,
+  days,
+  onPick,
+  daysOff,
+  setting,
+}: {
+  log: Log
+  days: LogDay[]
+  onPick: (date: string) => void
+  daysOff: Weekday[]
+  setting: React.ReactNode
+}) {
   const grid = activityGrid(log.from, log.today, days)
   const scroller = useRef<HTMLDivElement>(null)
   // On narrow screens the calendar scrolls; start at the newest weeks.
@@ -79,13 +100,14 @@ function Summary({ log, days, onPick }: { log: Log; days: LogDay[]; onPick: (dat
     { label: logText.daysLogged, value: days.length },
     { label: logText.itemsLogged, value: days.reduce((n, d) => n + itemCount(d.entries), 0) },
     { label: logText.shippedCount, value: shipped },
+    { label: daysOffText.streak, value: streak(log.today, new Set(days.map((d) => d.date)), daysOff), hint: daysOffText.streakHint },
   ]
 
   return (
     <section className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-start sm:gap-10 sm:p-6">
       <dl className="flex shrink-0 gap-8 sm:flex-col sm:gap-4">
         {stats.map((s) => (
-          <div key={s.label}>
+          <div key={s.label} title={'hint' in s ? s.hint : undefined}>
             <dt className="text-xs font-medium tracking-wide text-ink/50 uppercase">{s.label}</dt>
             <dd className="heading mt-1 text-3xl tabular-nums">{s.value}</dd>
           </div>
@@ -97,11 +119,14 @@ function Summary({ log, days, onPick }: { log: Log; days: LogDay[]; onPick: (dat
       <div ref={scroller} className="cal mt-3 overflow-x-auto pb-1">
         <div className="flex gap-[3px]">
           <div className="mr-1 grid grid-rows-7 gap-[3px] pt-[18px] text-[10px] text-ink/40">
-            {ROW_LABELS.map((l, i) => (
-              <span key={i} className="cal-label">
-                {l}
-              </span>
-            ))}
+            {ROW_LABELS.map((_, i) => {
+              const label = rowLabel(i, daysOff)
+              return (
+                <span key={i} className={`cal-label ${label.off ? 'font-medium text-plum/80' : ''}`}>
+                  {label.text}
+                </span>
+              )
+            })}
           </div>
           {grid.map((week, w) => {
             const first = week.find((c) => c.inRange) ?? week[0]
@@ -112,21 +137,22 @@ function Summary({ log, days, onPick }: { log: Log; days: LogDay[]; onPick: (dat
                 <span className="h-[15px] text-[10px] whitespace-nowrap text-ink/45">
                   {newMonth ? monthLabel(month, log.today).slice(0, 3) : ''}
                 </span>
-                {week.map((cell) =>
-                  cell.inRange ? (
+                {week.map((cell) => {
+                  if (!cell.inRange) return <span key={cell.date} className="cal-cell cal-out" />
+                  const rest = isRestDay(cell.date, cell.items, daysOff)
+                  const text = `${dayLabel(cell.date, log.today)}: ${rest ? daysOffText.off : logText.items(cell.items)}`
+                  return (
                     <button
                       key={cell.date}
                       type="button"
-                      title={`${dayLabel(cell.date, log.today)}: ${logText.items(cell.items)}`}
-                      aria-label={`${dayLabel(cell.date, log.today)}: ${logText.items(cell.items)}`}
+                      title={text}
+                      aria-label={text}
                       disabled={cell.items === 0}
                       onClick={() => onPick(cell.date)}
-                      className={`cal-cell ${level(cell.items)} ${cell.date === log.today ? 'cal-today' : ''}`}
+                      className={`cal-cell ${rest ? 'cal-off' : level(cell.items)} ${cell.date === log.today ? 'cal-today' : ''}`}
                     />
-                  ) : (
-                    <span key={cell.date} className="cal-cell cal-out" />
-                  ),
-                )}
+                  )
+                })}
               </div>
             )
           })}
@@ -138,7 +164,14 @@ function Summary({ log, days, onPick }: { log: Log; days: LogDay[]; onPick: (dat
           <span key={c} className={`cal-cell ${c}`} />
         ))}
         {logText.activityMore}
+        {daysOff.length > 0 && (
+          <>
+            <span className="cal-cell cal-off ml-3" />
+            {isWeekendOnly(daysOff) ? daysOffText.weekend : daysOffText.off}
+          </>
+        )}
       </div>
+      <div className="mt-4 border-t border-line pt-4">{setting}</div>
       </div>
     </section>
   )
@@ -415,7 +448,37 @@ function ChapterRow({
  * The signed-in person's log as a timeline: months, then weeks you can open
  * and close, then days. Newest first. Read-only.
  */
-export function LogView({ timeZone, aside, fetcher = fetchLog }: { timeZone: string; aside?: React.ReactNode; fetcher?: LogFetcher }) {
+export function LogView({
+  timeZone,
+  aside,
+  fetcher = fetchLog,
+  initialDaysOff = WEEKEND,
+  saveDaysOff,
+}: {
+  timeZone: string
+  aside?: React.ReactNode
+  fetcher?: LogFetcher
+  initialDaysOff?: Weekday[]
+  /** Saves the days off. Left out on the sample preview, where they only change on screen. */
+  saveDaysOff?: (daysOff: Weekday[]) => Promise<void>
+}) {
+  const [daysOff, setDaysOff] = useState<Weekday[]>(initialDaysOff)
+  const [daysOffFailed, setDaysOffFailed] = useState(false)
+
+  async function changeDaysOff(next: Weekday[]) {
+    const before = daysOff
+    setDaysOff(next)
+    setDaysOffFailed(false)
+    if (!saveDaysOff) return
+    try {
+      await saveDaysOff(next)
+    } catch (error) {
+      console.warn('Could not save days off:', error)
+      setDaysOff(before)
+      setDaysOffFailed(true)
+    }
+  }
+
   const [state, setState] = useState<State>({ status: 'loading' })
   const [chapter, setChapter] = useState<string | null>(null)
   /** Weeks the person opened or closed; anything not here follows the default (only the newest week open). */
@@ -518,7 +581,13 @@ export function LogView({ timeZone, aside, fetcher = fetchLog }: { timeZone: str
           </div>
         ) : (
           <>
-            <Summary log={log} days={allDays} onPick={jumpTo} />
+            <Summary
+              log={log}
+              days={allDays}
+              onPick={jumpTo}
+              daysOff={daysOff}
+              setting={<DaysOffSetting daysOff={daysOff} onChange={(next) => void changeDaysOff(next)} failed={daysOffFailed} />}
+            />
 
             <div className="sticky top-0 z-20 -mx-2 mt-8 flex flex-wrap items-center gap-2 bg-mist/90 px-2 py-3 backdrop-blur">
               {chapter ? (

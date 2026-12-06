@@ -2,6 +2,7 @@ import { mcpUrl } from '../../config/environment.ts'
 import { authText, connectText, logText } from '../../config/labels.ts'
 import { Wordmark } from '../../components/Wordmark.tsx'
 import { LogView } from '../log/LogView.tsx'
+import { saveDaysOff } from '../profile/profileRemote.ts'
 import { useProfile } from '../profile/useProfile.ts'
 import { type SignedInUser } from './authContext.ts'
 import { AccountMenu } from './AccountMenu.tsx'
@@ -57,7 +58,14 @@ export function SignedInScreen({ user }: { user: SignedInUser }) {
             {authText.profileFailed}
           </p>
         )}
-        {profile.status === 'ready' && <LogView timeZone={profile.profile.timeZone} aside={<ConnectCard />} />}
+        {profile.status === 'ready' && (
+          <LogView
+            timeZone={profile.profile.timeZone}
+            aside={<ConnectCard />}
+            initialDaysOff={profile.profile.daysOff}
+            saveDaysOff={(daysOff) => saveDaysOff(user.id, daysOff)}
+          />
+        )}
       </main>
     </div>
   )

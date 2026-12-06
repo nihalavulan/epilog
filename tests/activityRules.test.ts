@@ -1,19 +1,19 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { activityGrid, dayKind, daysOffName, streak, WEEKEND, type Weekday } from '../src/features/log/activityRules.ts'
+import { daysOffName, isRestDay, streak, WEEKEND, type Weekday } from '../src/features/log/activityRules.ts'
 
 // 2026-12-06 is a Sunday; 12-05 Saturday; 12-04 Friday.
 const today = '2026-12-06'
 
 describe('activity', () => {
-  it('shows an unlogged weekend as a day off, not a gap', () => {
-    assert.equal(dayKind('2026-12-05', today, new Set(), WEEKEND), 'off')
-    assert.equal(dayKind('2026-12-04', today, new Set(), WEEKEND), 'missed')
-    assert.equal(dayKind('2026-12-05', today, new Set(), []), 'missed')
+  it('shows an unlogged weekend as rest, not a gap', () => {
+    assert.equal(isRestDay('2026-12-05', 0, WEEKEND), true)
+    assert.equal(isRestDay('2026-12-04', 0, WEEKEND), false)
+    assert.equal(isRestDay('2026-12-05', 0, []), false)
   })
 
-  it('counts a logged day off as logged', () => {
-    assert.equal(dayKind('2026-12-05', today, new Set(['2026-12-05']), WEEKEND), 'logged')
+  it('shows a logged day off as logged', () => {
+    assert.equal(isRestDay('2026-12-05', 2, WEEKEND), false)
   })
 
   it('keeps the streak going over days off', () => {
@@ -32,13 +32,6 @@ describe('activity', () => {
 
   it('stops at a missed work day', () => {
     assert.equal(streak(today, new Set(['2026-12-04', '2026-12-02']), WEEKEND), 1)
-  })
-
-  it('lays out whole weeks from Monday, ending with this week', () => {
-    const grid = activityGrid(today, new Set(), WEEKEND, 2)
-    assert.equal(grid.length, 2)
-    assert.equal(grid[0][0].date, '2026-11-23')
-    assert.equal(grid[1][6].date, today)
   })
 
   it('names the days off', () => {

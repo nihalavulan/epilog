@@ -12,9 +12,3 @@ export async function fetchLog(from: string, to: string): Promise<Log> {
   return data as Log
 }
 
-/** The distinct dates with at least one Entry, from `from` to `to` inclusive. */
-export async function fetchLoggedDates(from: string, to: string): Promise<Set<string>> {
-  const { data, error } = await supabase.from('entries').select('work_date').gte('work_date', from).lte('work_date', to)
-  if (error) throw error
-  return new Set((data ?? []).map((row) => row.work_date as string))
-}

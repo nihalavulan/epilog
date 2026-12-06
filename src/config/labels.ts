@@ -249,17 +249,12 @@ export const logText = {
   sampleNote: 'Sample data: 120 made-up days to preview the log. Nothing here is real or saved.',
 } as const
 
-/** The activity grid and its days-off setting. */
-export const activityText = {
-  title: 'Your weeks',
-  streak: (n: number) => (n === 1 ? '1 day in a row' : `${n} days in a row`),
-  noStreak: 'No streak yet',
-  streakNote: 'Days off never break it.',
-  logged: 'Logged',
-  off: 'Day off',
-  missed: 'Not logged',
+/** Days off on the calendar, and the setting for them. */
+export const daysOffText = {
+  streak: 'Streak',
+  streakHint: 'Work days logged in a row. Days off never break it.',
   weekend: 'Weekend',
-  offShort: 'Off',
+  off: 'Day off',
   weekendsOff: 'Weekends off',
   daysOff: (names: string) => `Days off: ${names}`,
   customize: 'Customize',
@@ -267,5 +262,4 @@ export const activityText = {
   pickHint: 'Logging on a day off still counts.',
   done: 'Done',
   saveFailed: "Couldn't save your days off. Try again.",
-  loadFailed: "Couldn't load your weeks.",
 } as const
