@@ -66,13 +66,10 @@ function level(items: number): string {
   return 'cal-3'
 }
 
-const ROW_LABELS = ['Mon', '', 'Wed', '', 'Fri', '', '']
-
-/** Row labels: the usual Mon, Wed, Fri, plus every day off, so the rest rows are named. */
+/** Every row is named (Mon to Sun), whether or not there are days off; days off are tinted. */
 function rowLabel(row: number, daysOff: Weekday[]): { text: string; off: boolean } {
   const day = MONDAY_FIRST[row]
-  const off = daysOff.includes(day)
-  return { text: off ? WEEKDAY_SHORT[day] : ROW_LABELS[row], off }
+  return { text: WEEKDAY_SHORT[day], off: daysOff.includes(day) }
 }
 
 function Summary({
@@ -119,7 +116,7 @@ function Summary({
       <div ref={scroller} className="cal mt-3 overflow-x-auto pb-1">
         <div className="flex gap-[3px]">
           <div className="mr-1 grid grid-rows-7 gap-[3px] pt-[18px] text-[10px] text-ink/40">
-            {ROW_LABELS.map((_, i) => {
+            {MONDAY_FIRST.map((_, i) => {
               const label = rowLabel(i, daysOff)
               return (
                 <span key={i} className={`cal-label ${label.off ? 'font-medium text-plum/80' : ''}`}>
