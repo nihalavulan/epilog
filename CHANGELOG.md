@@ -4,6 +4,23 @@ Releases go to prod (https://epilog.flyziyara.com) from `main`, and each one is
 tagged `vX.Y.Z`. Database changes listed here were applied to prod (`public`)
 before the app was deployed.
 
+## v0.3.0 (2026-12-07)
+
+Days off, and a new account menu.
+
+- **Days off on the log calendar:** Saturday and Sunday (by default) show as
+  soft stripes instead of blank gaps, and the legend says “Weekend”. A day off
+  you did log shows like any other logged day. Every row of the calendar is
+  now named, Mon to Sun.
+- **Streak:** work days logged in a row. Days off never break it, logging on
+  one still adds to it, and today counts once it's over.
+- **One switch, Weekends off,** under the calendar; **Customize** picks other
+  days off (for example, Friday only).
+- **Account menu:** your Google picture (or initials) in the header opens a
+  menu with your name, email and Sign out.
+- **Database (`003_days_off`):** each profile keeps its days off. 7 checks
+  passed on dev and prod.
+
 ## v0.2.1 (2026-12-03)
 
 - **The prod MCP address works:** deploys now add their own Caddy site block
