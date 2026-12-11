@@ -1,5 +1,5 @@
 import { supabase } from '../../lib/supabase.ts'
-import type { Log } from './logRules.ts'
+import type { Deleted, Log } from './logRules.ts'
 
 /**
  * Everything the signed-in person logged between two dates (at most a year),
@@ -12,3 +12,12 @@ export async function fetchLog(from: string, to: string): Promise<Log> {
   return data as Log
 }
 
+/**
+ * Deletes whole Entries and single items, all together or nothing, with the
+ * same database function the AI uses. An Entry left with no items goes too.
+ */
+export async function deleteFromLog(entryIds: string[], itemIds: string[]): Promise<Deleted> {
+  const { data, error } = await supabase.rpc('delete_from_log', { p_entry_ids: entryIds, p_item_ids: itemIds })
+  if (error) throw error
+  return data as Deleted
+}

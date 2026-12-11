@@ -11,6 +11,8 @@ import type { z } from 'zod'
 import type { McpConfig } from './config.ts'
 import { serverInstructions } from './instructions.ts'
 import {
+  deleteFromLogSchema,
+  deleteFromLogShape,
   describeIssues,
   readDaySchema,
   readRecapSchema,
@@ -60,7 +62,7 @@ export function explainDbError(error: DbError): string {
     case 'PGRST301':
       return 'Epilog refused access. Reconnect Epilog in your AI app and try again.'
     default:
-      return 'Epilog could not complete this. Nothing was saved by this call. Try again in a moment.'
+      return 'Epilog could not complete this. Nothing was saved or deleted by this call. Try again in a moment.'
   }
 }
 
@@ -170,6 +172,21 @@ export function createEpilogServer(config: McpConfig, db: SupabaseClient<any, an
           .insert({ entry_id: input.entry_id, raw_text: input.raw_text, source: 'ai' })
           .select('entry_id, raw_text, created_at')
           .single(),
+      ),
+  )
+
+  server.registerTool(
+    'delete_from_log',
+    {
+      title: 'Delete from the log',
+      description:
+        "Deletes whole Entries or single items that don't belong in the log (for example, personal work saved by mistake), all together or nothing. An Entry left with no items goes too. It can't be undone: only call it when the user asked to delete, after showing them exactly what will go and getting a clear yes. Then report what the tool says it deleted.",
+      inputSchema: deleteFromLogShape,
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
+    },
+    (args) =>
+      run('delete_from_log', deleteFromLogSchema, args, (input) =>
+        db.rpc('delete_from_log', { p_entry_ids: input.entry_ids ?? [], p_item_ids: input.item_ids ?? [] }),
       ),
   )
 

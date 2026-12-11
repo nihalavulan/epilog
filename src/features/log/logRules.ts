@@ -230,3 +230,38 @@ export function activityGrid(from: string, today: string, days: LogDay[]): Activ
   }
   return columns
 }
+
+/** What a delete removed, as the database's delete_from_log returns it. */
+export interface Deleted {
+  deleted_entries: { entry_id: string }[]
+  deleted_items: { item_id: string }[]
+}
+
+/**
+ * What deleting these Entries and items removes, by the same rule as the
+ * database: an Entry left with no items goes too. Used where nothing is saved
+ * (the sample preview), and to warn before deleting an Entry's last item.
+ */
+export function plannedDelete(entries: LogEntry[], entryIds: string[], itemIds: string[]): Deleted {
+  const items = new Set(itemIds)
+  const gone = new Set(entryIds)
+  for (const e of entries) if (e.items.length > 0 && e.items.every((i) => items.has(i.item_id))) gone.add(e.entry_id)
+  return {
+    deleted_entries: entries.filter((e) => gone.has(e.entry_id)).map((e) => ({ entry_id: e.entry_id })),
+    deleted_items: entries.flatMap((e) =>
+      e.items.filter((i) => gone.has(e.entry_id) || items.has(i.item_id)).map((i) => ({ item_id: i.item_id })),
+    ),
+  }
+}
+
+/** The log without what was deleted. Chapters stay, even with no items left. */
+export function withoutDeleted(log: Log, deleted: Deleted): Log {
+  const entries = new Set(deleted.deleted_entries.map((e) => e.entry_id))
+  const items = new Set(deleted.deleted_items.map((i) => i.item_id))
+  return {
+    ...log,
+    entries: log.entries
+      .filter((e) => !entries.has(e.entry_id))
+      .map((e) => ({ ...e, items: e.items.filter((i) => !items.has(i.item_id)) })),
+  }
+}

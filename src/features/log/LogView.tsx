@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { daysOffText, labels, logText } from '../../config/labels.ts'
+import { daysOffText, deleteText, labels, logText } from '../../config/labels.ts'
 import { isRestDay, isWeekendOnly, MONDAY_FIRST, streak, WEEKDAY_SHORT, WEEKEND, type Weekday } from './activityRules.ts'
 import { DaysOffSetting } from './DaysOffSetting.tsx'
-import { fetchLog } from './logRemote.ts'
+import { deleteFromLog, fetchLog } from './logRemote.ts'
 import {
   activityGrid,
   addDays,
@@ -16,8 +16,11 @@ import {
   itemCount,
   LOG_PAGE_DAYS,
   monthLabel,
+  plannedDelete,
   weekRange,
   weekStart,
+  withoutDeleted,
+  type Deleted,
   type Log,
   type LogChapter,
   type LogDay,
@@ -30,6 +33,7 @@ import {
 const MAX_DAYS_BACK = 365
 
 export type LogFetcher = (from: string, to: string) => Promise<Log>
+export type LogDeleter = (entryIds: string[], itemIds: string[]) => Promise<Deleted>
 
 type State =
   | { status: 'loading' }
@@ -185,13 +189,63 @@ function Detail({ label, text }: { label: string; text: string | null }) {
   )
 }
 
-function EntryBlock({ entry, onChapter }: { entry: LogEntry; onChapter: (name: string) => void }) {
+/** Deletes Entries and items; throws if nothing was deleted. */
+type OnDelete = (entryIds: string[], itemIds: string[]) => Promise<void>
+
+/** An inline "are you sure?" in place of a pop-up, so it stays next to what it deletes. */
+function ConfirmDelete({ text, onConfirm, onCancel }: { text: string; onConfirm: () => Promise<void>; onCancel: () => void }) {
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
+  async function confirm() {
+    setBusy(true)
+    setFailed(false)
+    try {
+      await onConfirm()
+    } catch (error) {
+      console.warn('Could not delete:', error)
+      setFailed(true)
+      setBusy(false)
+    }
+  }
+  return (
+    <div role="group" aria-label={text} className="mt-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-[13px]">
+      <p className="leading-relaxed text-red-900">{text}</p>
+      <div className="mt-2 flex items-center gap-2">
+        <button type="button" onClick={() => void confirm()} disabled={busy} className="rounded-md bg-red-700 px-3 py-1 font-medium text-white hover:bg-red-800 disabled:opacity-60">
+          {busy ? deleteText.deleting : deleteText.confirm}
+        </button>
+        <button type="button" onClick={onCancel} disabled={busy} className="rounded-md px-3 py-1 font-medium text-ink/60 hover:bg-white">
+          {deleteText.cancel}
+        </button>
+        {failed && (
+          <span role="alert" className="text-red-700">
+            {deleteText.failed}
+          </span>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function EntryBlock({ entry, onChapter, onDelete }: { entry: LogEntry; onChapter: (name: string) => void; onDelete: OnDelete }) {
   const [words, setWords] = useState(false)
+  /** The item being deleted, or 'entry' for the whole Entry. */
+  const [asking, setAsking] = useState<string | null>(null)
   return (
     <div className="space-y-2.5">
       {entry.items.map((item) => (
         <div key={item.item_id} className="tl-item">
-          <p className="text-[15px] leading-snug">{item.what}</p>
+          <div className="flex items-start gap-3">
+            <p className="min-w-0 flex-1 text-[15px] leading-snug">{item.what}</p>
+            <button
+              type="button"
+              onClick={() => setAsking(item.item_id)}
+              aria-label={deleteText.deleteItemLabel(item.what)}
+              className="tl-del shrink-0 text-[12px] font-medium text-ink/40 hover:text-red-700"
+            >
+              {deleteText.deleteItem}
+            </button>
+          </div>
           {(item.chapter || item.outcome || item.why || item.who_helped) && (
             <div className="mt-1 flex flex-wrap items-center gap-y-1">
               {item.chapter && (
@@ -204,6 +258,13 @@ function EntryBlock({ entry, onChapter }: { entry: LogEntry; onChapter: (name: s
               <Detail label={logText.whoHelped} text={item.who_helped} />
             </div>
           )}
+          {asking === item.item_id && (
+            <ConfirmDelete
+              text={entry.items.length === 1 ? deleteText.confirmLastItem : deleteText.confirmItem}
+              onConfirm={() => onDelete([], [item.item_id])}
+              onCancel={() => setAsking(null)}
+            />
+          )}
         </div>
       ))}
       {entry.corrections.map((c) => (
@@ -211,9 +272,21 @@ function EntryBlock({ entry, onChapter }: { entry: LogEntry; onChapter: (name: s
           <span className="font-medium">{logText.correction}:</span> {c.raw_text}
         </p>
       ))}
-      <button type="button" onClick={() => setWords(!words)} aria-expanded={words} className="text-[12.5px] font-medium text-ink/45 hover:text-ink">
-        {words ? logText.hideWords : logText.showWords}
-      </button>
+      <div className="flex items-center gap-4">
+        <button type="button" onClick={() => setWords(!words)} aria-expanded={words} className="text-[12.5px] font-medium text-ink/45 hover:text-ink">
+          {words ? logText.hideWords : logText.showWords}
+        </button>
+        <button type="button" onClick={() => setAsking('entry')} className="text-[12.5px] font-medium text-ink/45 hover:text-red-700">
+          {deleteText.deleteEntry}
+        </button>
+      </div>
+      {asking === 'entry' && (
+        <ConfirmDelete
+          text={deleteText.confirmEntry(entry.items.length)}
+          onConfirm={() => onDelete([entry.entry_id], [])}
+          onCancel={() => setAsking(null)}
+        />
+      )}
       {words && (
         <p className="border-l-2 border-indigo-light pl-3 text-[14px] leading-relaxed whitespace-pre-wrap text-ink/75">{entry.raw_text}</p>
       )}
@@ -221,7 +294,7 @@ function EntryBlock({ entry, onChapter }: { entry: LogEntry; onChapter: (name: s
   )
 }
 
-function DayRow({ day, today, onChapter }: { day: LogDay; today: string; onChapter: (name: string) => void }) {
+function DayRow({ day, today, onChapter, onDelete }: { day: LogDay; today: string; onChapter: (name: string) => void; onDelete: OnDelete }) {
   const [open, setOpen] = useState(true)
   return (
     <li id={`day-${day.date}`} className="tl-day scroll-mt-28">
@@ -236,7 +309,7 @@ function DayRow({ day, today, onChapter }: { day: LogDay; today: string; onChapt
       {open && (
         <div className="mt-2.5 space-y-4">
           {day.entries.map((entry) => (
-            <EntryBlock key={entry.entry_id} entry={entry} onChapter={onChapter} />
+            <EntryBlock key={entry.entry_id} entry={entry} onChapter={onChapter} onDelete={onDelete} />
           ))}
         </div>
       )}
@@ -262,12 +335,14 @@ function WeekRow({
   open,
   onToggle,
   onChapter,
+  onDelete,
 }: {
   week: LogWeek
   today: string
   open: boolean
   onToggle: () => void
   onChapter: (name: string) => void
+  onDelete: OnDelete
 }) {
   const current = weekStart(today)
   const name = week.start === current ? logText.thisWeek : week.start === addDays(current, -7) ? logText.lastWeek : null
@@ -321,7 +396,7 @@ function WeekRow({
           )}
           <ol className="tl-rail">
             {week.days.map((day) => (
-              <DayRow key={day.date} day={day} today={today} onChapter={onChapter} />
+              <DayRow key={day.date} day={day} today={today} onChapter={onChapter} onDelete={onDelete} />
             ))}
           </ol>
         </div>
@@ -443,18 +518,21 @@ function ChapterRow({
 
 /**
  * The signed-in person's log as a timeline: months, then weeks you can open
- * and close, then days. Newest first. Read-only.
+ * and close, then days. Newest first. Entries and items can be deleted.
  */
 export function LogView({
   timeZone,
   aside,
   fetcher = fetchLog,
+  deleter = deleteFromLog,
   initialDaysOff = WEEKEND,
   saveDaysOff,
 }: {
   timeZone: string
   aside?: React.ReactNode
   fetcher?: LogFetcher
+  /** Deletes for real. null on the sample preview, where deleting only changes the screen. */
+  deleter?: LogDeleter | null
   initialDaysOff?: Weekday[]
   /** Saves the days off. Left out on the sample preview, where they only change on screen. */
   saveDaysOff?: (daysOff: Weekday[]) => Promise<void>
@@ -552,6 +630,12 @@ export function LogView({
     })
   }
 
+  async function remove(entryIds: string[], itemIds: string[]) {
+    if (state.status !== 'ready') return
+    const deleted = deleter ? await deleter(entryIds, itemIds) : plannedDelete(state.log.entries, entryIds, itemIds)
+    setState((s) => (s.status === 'ready' ? { ...s, log: withoutDeleted(s.log, deleted) } : s))
+  }
+
   async function loadEarlier() {
     if (state.status !== 'ready') return
     setState({ ...state, loadingMore: true, moreFailed: false })
@@ -631,6 +715,7 @@ export function LogView({
                             open={isOpen(w.start)}
                             onToggle={() => toggleWeek(w.start)}
                             onChapter={setChapter}
+                            onDelete={remove}
                           />
                         ))}
                       </ol>

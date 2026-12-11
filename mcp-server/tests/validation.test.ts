@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { readConfig } from '../src/config.ts'
 import { serverInstructions } from '../src/instructions.ts'
 import { explainDbError } from '../src/tools.ts'
-import { readRecapSchema, saveChapterSchema, saveCheckInSchema, saveCorrectionSchema, saveEntrySchema } from '../src/validation.ts'
+import { deleteFromLogSchema, readRecapSchema, saveChapterSchema, saveCheckInSchema, saveCorrectionSchema, saveEntrySchema } from '../src/validation.ts'
 
 const id = '7f1c2a9e-4b3d-4c5e-9f6a-1b2c3d4e5f60'
 
@@ -108,4 +108,18 @@ test('config picks the schema from the environment and refuses secret keys', () 
   assert.throws(() => readConfig({ ...base, EPILOG_ENV: 'staging' }))
   assert.throws(() => readConfig({ ...base, EPILOG_ENV: 'dev', SUPABASE_PUBLISHABLE_KEY: 'sb_secret_x' }))
   assert.throws(() => readConfig({ ...base, EPILOG_ENV: 'dev', PUBLIC_URL: 'http://x.example.com/mcp' }))
+})
+
+test('a delete needs at least one Entry or item, and only Epilog ids', () => {
+  assert.equal(deleteFromLogSchema.safeParse({}).success, false)
+  assert.equal(deleteFromLogSchema.safeParse({ entry_ids: [], item_ids: [] }).success, false)
+  assert.equal(deleteFromLogSchema.safeParse({ item_ids: ['not-an-id'] }).success, false)
+  assert.equal(deleteFromLogSchema.safeParse({ entry_ids: [id], extra: true }).success, false)
+  assert.equal(deleteFromLogSchema.safeParse({ entry_ids: [id] }).success, true)
+  assert.equal(deleteFromLogSchema.safeParse({ item_ids: [id] }).success, true)
+})
+
+test('the instructions ask for a clear yes before deleting', () => {
+  assert.match(serverInstructions('prod'), /delete_from_log/)
+  assert.match(serverInstructions('prod'), /clear yes/)
 })

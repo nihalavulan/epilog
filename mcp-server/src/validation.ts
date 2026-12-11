@@ -118,6 +118,25 @@ export const saveCorrectionShape = {
 }
 export const saveCorrectionSchema = z.object(saveCorrectionShape).strict()
 
+export const deleteFromLogShape = {
+  entry_ids: z
+    .array(uuid)
+    .max(50)
+    .optional()
+    .describe('Whole Entries to delete, with their items, corrections and the user\'s words (from read_my_day or read_recap).'),
+  item_ids: z
+    .array(uuid)
+    .max(100)
+    .optional()
+    .describe('Single items to delete. An Entry left with no items is deleted too.'),
+}
+export const deleteFromLogSchema = z
+  .object(deleteFromLogShape)
+  .strict()
+  .refine((d) => (d.entry_ids?.length ?? 0) + (d.item_ids?.length ?? 0) > 0, {
+    message: 'choose at least one entry_id or item_id',
+  })
+
 export const saveChapterShape = {
   item_ids: z
     .array(uuid)

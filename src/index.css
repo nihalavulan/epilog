@@ -355,6 +355,19 @@
   .tl-item {
     border-left: 2px solid transparent;
   }
+  /* Delete shows on hover or keyboard focus, and always on touch screens. */
+  .tl-del {
+    opacity: 0;
+  }
+  .tl-item:hover .tl-del,
+  .tl-del:focus-visible {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .tl-del {
+      opacity: 1;
+    }
+  }
   .tl-flash {
     background: color-mix(in srgb, var(--color-glow) 45%, transparent);
   }

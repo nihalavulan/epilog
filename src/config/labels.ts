@@ -249,6 +249,21 @@ export const logText = {
   sampleNote: 'Sample data: 120 made-up days to preview the log. Nothing here is real or saved.',
 } as const
 
+/** Deleting things that don't belong in the log. */
+export const deleteText = {
+  deleteItem: 'Delete',
+  deleteItemLabel: (what: string) => `Delete “${what}”`,
+  deleteEntry: 'Delete this entry',
+  confirmItem: 'Delete this item? This can’t be undone.',
+  confirmLastItem: 'Delete this item? It’s the only one, so the whole entry and your words go too. This can’t be undone.',
+  confirmEntry: (items: number) =>
+    `Delete this entry, your words and ${items === 1 ? 'its 1 item' : `all ${items} items`}? This can’t be undone.`,
+  confirm: 'Delete',
+  cancel: 'Cancel',
+  deleting: 'Deleting…',
+  failed: "Couldn't delete. Try again.",
+} as const
+
 /** Days off on the calendar, and the setting for them. */
 export const daysOffText = {
   streak: 'Streak',

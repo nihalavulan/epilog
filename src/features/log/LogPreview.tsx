@@ -22,7 +22,7 @@ export default function LogPreview() {
       </header>
       <p className="bg-glow/60 px-5 py-2.5 text-center text-sm">{logText.sampleNote}</p>
       <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
-        <LogView timeZone={timeZone} fetcher={fetcher} />
+        <LogView timeZone={timeZone} fetcher={fetcher} deleter={null} />
       </main>
     </div>
   )
