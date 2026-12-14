@@ -554,3 +554,268 @@
     transition: none;
   }
 }
+
+/*
+ * The new look ("momentum"): a full-screen landscape that follows the clock.
+ * Each part of the day sets the sky, the light and three ridges of hills; the
+ * type sits on top in white. Only the clock and greeting move, once, on load.
+ */
+@layer components {
+  .scene {
+    --sky-top: #24205e;
+    --sky-bottom: #6c66c4;
+    --light: #fff1df;
+    --light-size: 60vmin;
+    --far: #5a52a8;
+    --mid: #352f7a;
+    --near: #17143c;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .scene-dawn {
+    --sky-top: #3a3a8c;
+    --sky-bottom: #f3c9b0;
+    --light: #ffe3c4;
+    --far: #9a86c0;
+    --mid: #5e4f98;
+    --near: #2a2058;
+  }
+  .scene-day {
+    --sky-top: #3f4fc9;
+    --sky-bottom: #b9c2f5;
+    --light: #fff8ea;
+    --light-size: 44vmin;
+    --far: #7d88d6;
+    --mid: #4a4fa8;
+    --near: #1f1f5a;
+  }
+  .scene-dusk {
+    --sky-top: #2e1b3f;
+    --sky-bottom: #e0a7a4;
+    --light: #ffd2a8;
+    --far: #8e5b8e;
+    --mid: #57315f;
+    --near: #241330;
+  }
+  .scene-night {
+    --sky-top: #090818;
+    --sky-bottom: #26225e;
+    --light: #e7e4ff;
+    --light-size: 26vmin;
+    --far: #26235a;
+    --mid: #181640;
+    --near: #0a0920;
+  }
+  .scene-sky {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--sky-top) 0%, color-mix(in srgb, var(--sky-top) 45%, var(--sky-bottom)) 45%, var(--sky-bottom) 78%);
+  }
+  /* The sun or moon: a soft disc with a wide glow. */
+  .scene-light {
+    position: absolute;
+    width: var(--light-size);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      var(--light) 0 17%,
+      color-mix(in srgb, var(--light) 45%, transparent) 19%,
+      color-mix(in srgb, var(--light) 14%, transparent) 38%,
+      transparent 70%
+    );
+  }
+  .scene-star {
+    fill: white;
+    opacity: 0.7;
+  }
+  .scene-hills {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 52%;
+  }
+  .scene-far {
+    fill: var(--far);
+  }
+  .scene-mid {
+    fill: var(--mid);
+  }
+  .scene-near {
+    fill: var(--near);
+  }
+  /* Darkens the top and bottom a touch so the white type always reads. */
+  .scene-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.18), transparent 22%, transparent 62%, rgb(0 0 0 / 0.35));
+  }
+
+  .m-screen {
+    text-shadow: 0 1px 18px rgb(0 0 0 / 0.18);
+  }
+  .m-clock {
+    font-size: clamp(5.5rem, 21vw, 12.5rem);
+    font-weight: 480;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    font-feature-settings: 'tnum', 'ss01';
+    animation: m-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .m-period {
+    margin-left: 0.12em;
+    font-size: 0.22em;
+    font-weight: 500;
+    letter-spacing: 0;
+    opacity: 0.75;
+  }
+  .m-greeting {
+    font-size: clamp(1.6rem, 4.6vw, 2.75rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+    animation: m-rise 900ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .m-rise {
+    animation: m-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .m-prompt {
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .m-soft {
+    color: rgb(255 255 255 / 0.78);
+  }
+  .m-quote {
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.92);
+    text-wrap: pretty;
+  }
+  .m-link {
+    color: white;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.45);
+    text-underline-offset: 4px;
+  }
+  .m-link:hover {
+    text-decoration-color: white;
+  }
+  /* Frosted glass: the only surface on the scene. */
+  .m-glass {
+    border-radius: 18px;
+    background: rgb(255 255 255 / 0.12);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    text-shadow: none;
+  }
+  .m-today-item {
+    position: relative;
+    padding-left: 18px;
+  }
+  .m-today-item::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.5em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid rgb(255 255 255 / 0.85);
+  }
+  .m-button {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: white;
+    background: rgb(255 255 255 / 0.12);
+    border: 1px solid rgb(255 255 255 / 0.28);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background-color 120ms;
+    text-shadow: none;
+  }
+  .m-button:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+  .m-button-solid {
+    background: white;
+    color: var(--color-ink);
+    border-color: white;
+  }
+  .m-button-solid:hover {
+    background: #efeef9;
+  }
+  .m-screen :focus-visible {
+    outline-color: white;
+  }
+  .m-pop {
+    animation: m-pop 160ms ease-out both;
+  }
+  .m-scrim {
+    background: rgb(10 9 32 / 0.45);
+    animation: m-fade 200ms ease-out both;
+  }
+  .m-drawer {
+    box-shadow: -30px 0 60px -20px rgb(10 9 32 / 0.5);
+    animation: m-slide 280ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    text-shadow: none;
+  }
+}
+
+@keyframes m-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes m-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes m-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes m-slide {
+  from {
+    transform: translateX(40px);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-clock,
+  .m-greeting,
+  .m-rise,
+  .m-pop,
+  .m-scrim,
+  .m-drawer {
+    animation: none;
+  }
+}
