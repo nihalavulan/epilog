@@ -4,6 +4,12 @@ Releases go to prod (https://epilog.flyziyara.com) from `main`, and each one is
 tagged `vX.Y.Z`. Database changes listed here were applied to prod (`public`)
 before the app was deployed.
 
+## v0.4.1 (2026-12-15)
+
+- **The new look is gone:** the full-screen design from v0.4.0 and its
+  **New look** switch in the account menu are removed. The classic log is the
+  only look again. No database changes.
+
 ## v0.4.0 (2026-12-15)
 
 Delete what doesn't belong, and a new look to try.
