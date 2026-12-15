@@ -4,6 +4,23 @@ Releases go to prod (https://epilog.flyziyara.com) from `main`, and each one is
 tagged `vX.Y.Z`. Database changes listed here were applied to prod (`public`)
 before the app was deployed.
 
+## v0.4.0 (2026-12-15)
+
+Delete what doesn't belong, and a new look to try.
+
+- **Delete from the log:** “Delete” on each item (on hover, always on touch)
+  and “Delete this entry”, each with an inline confirm. An entry left with no
+  items goes too; Chapters stay. Corrections are still for wrong details.
+- **Your AI can delete too** (`delete_from_log`): it lists exactly what will
+  go and needs a clear yes first.
+- **New look, to try:** switch on **New look** in the account menu for a
+  full-screen landscape that follows the time of day, a large clock and
+  greeting, today's items, your newest Impact and Chapters in progress. The
+  whole log opens in a panel on top. The classic log stays the default, and
+  the choice is kept in that browser only.
+- **Database (`004_delete`):** deletes Entries and items as the signed-in
+  user, all together or nothing. 7 checks passed on dev and prod.
+
 ## v0.3.0 (2026-12-07)
 
 Days off, and a new account menu.
