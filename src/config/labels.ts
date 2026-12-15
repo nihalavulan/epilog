@@ -278,24 +278,3 @@ export const daysOffText = {
   done: 'Done',
   saveFailed: "Couldn't save your days off. Try again.",
 } as const
-
-/** The new full-screen look, and the switch to it in the account menu. */
-export const momentumText = {
-  toggle: 'New look',
-  toggleHint: 'Try the full-screen design. Only changes this browser.',
-  greeting: (hello: string, name: string) => (name ? `${hello}, ${name}.` : `${hello}.`),
-  nothingYet: 'What did you work on today?',
-  nothingYetHint: 'Tell your AI “log my day” and it lands here.',
-  todayTitle: (n: number) => (n === 1 ? 'Today, 1 thing' : `Today, ${n} things`),
-  moreToday: (n: number) => `and ${n} more`,
-  streak: (n: number) => (n === 1 ? '1 day in a row' : `${n} days in a row`),
-  openLog: 'Open your log',
-  closeLog: 'Close',
-  howToConnect: 'How to connect',
-  chapters: 'Chapters',
-  noChapters: 'No Chapters in progress.',
-  impactFrom: (chapter: string) => `Impact on ${chapter}`,
-  loading: 'Reading your log…',
-  failed: "Couldn't load today. Refresh to try again.",
-  sampleToggle: (on: boolean) => (on ? 'Back to the classic look' : 'Try the new look'),
-} as const
